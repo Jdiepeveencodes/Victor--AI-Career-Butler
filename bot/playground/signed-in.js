@@ -241,3 +241,163 @@
   if (document.body) mountResume();
   else document.addEventListener("DOMContentLoaded", mountResume);
 })();
+
+(() => {
+  function browserBase() {
+    const parts = location.pathname.split("/").filter(Boolean);
+    if (parts[0] === "playground") return "/v1/channels/browser";
+    return `/${parts[0]}/v1/channels/browser`;
+  }
+
+  const base = browserBase();
+  const root = document.createElement("div");
+  root.id = "victor-browser";
+  root.hidden = true;
+  const style = document.createElement("style");
+  style.textContent = `
+    #victor-browser { margin: 0 0 8px; border: 1px solid #3a3a3a; border-radius: 14px; background: #1c1c1c; color: #ececec; font: 13px/1.3 ui-sans-serif, system-ui, sans-serif; overflow: hidden; }
+    #victor-browser-bar { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px; border: 0; background: transparent; color: inherit; text-align: left; cursor: pointer; }
+    #victor-browser-mini { width: 112px; height: 64px; object-fit: cover; object-position: top; border-radius: 8px; background: #111; flex: none; }
+    #victor-browser-copy { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+    #victor-browser-copy strong { font-size: 13px; }
+    #victor-browser-host { color: #bdbdbd; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    #victor-browser-toggle { flex: none; color: #d6d6d6; }
+    #victor-browser-stage { border-top: 1px solid #333; }
+    #victor-browser-stage[hidden] { display: none; }
+    #victor-browser-page { display: block; width: 100%; max-height: 420px; object-fit: contain; object-position: top; background: #111; cursor: crosshair; }
+    #victor-browser-keys { display: flex; gap: 8px; padding: 8px; }
+    #victor-browser-keys input { flex: 1; padding: 8px 10px; border-radius: 8px; border: 1px solid #444; background: #111; color: inherit; }
+    #victor-browser-keys button { padding: 8px 12px; border: 0; border-radius: 8px; background: #ececec; color: #111; cursor: pointer; }
+    #victor-browser-note { margin: 0; padding: 0 8px 8px; color: #bdbdbd; }
+  `;
+  const bar = document.createElement("button");
+  bar.id = "victor-browser-bar";
+  bar.type = "button";
+  bar.setAttribute("aria-expanded", "false");
+  const mini = document.createElement("img");
+  mini.id = "victor-browser-mini";
+  mini.alt = "";
+  const copy = document.createElement("span");
+  copy.id = "victor-browser-copy";
+  const title = document.createElement("strong");
+  title.textContent = "Victor browser";
+  const host = document.createElement("span");
+  host.id = "victor-browser-host";
+  host.textContent = "Waiting for the employer page";
+  copy.append(title, host);
+  const toggle = document.createElement("span");
+  toggle.id = "victor-browser-toggle";
+  toggle.textContent = "Expand";
+  bar.append(mini, copy, toggle);
+  const stage = document.createElement("div");
+  stage.id = "victor-browser-stage";
+  stage.hidden = true;
+  const page = document.createElement("img");
+  page.id = "victor-browser-page";
+  page.alt = "Employer page";
+  const form = document.createElement("form");
+  form.id = "victor-browser-keys";
+  const field = document.createElement("input");
+  field.name = "text";
+  field.autocomplete = "off";
+  field.placeholder = "Type into the field you clicked";
+  const send = document.createElement("button");
+  send.type = "submit";
+  send.textContent = "Type";
+  form.append(field, send);
+  const note = document.createElement("p");
+  note.id = "victor-browser-note";
+  note.textContent = "Passwords stay in this browser. When the account is open, reply continue.";
+  stage.append(page, form, note);
+  root.append(style, bar, stage);
+
+  let open = false;
+  let previousUrl = "";
+  let misses = 0;
+
+  function setOpen(next) {
+    open = next;
+    stage.hidden = !open;
+    toggle.textContent = open ? "Minimize" : "Expand";
+    bar.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  bar.addEventListener("click", () => setOpen(!open));
+
+  page.addEventListener("click", (event) => {
+    const rect = page.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) return;
+    const x = (event.clientX - rect.left) * (page.naturalWidth / rect.width);
+    const y = (event.clientY - rect.top) * (page.naturalHeight / rect.height);
+    fetch(base + "/click", {
+      method: "POST",
+      credentials: "include",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ x, y }),
+    }).then(() => refresh());
+  });
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const text = field.value;
+    if (text === "") return;
+    field.value = "";
+    fetch(base + "/type", {
+      method: "POST",
+      credentials: "include",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ text }),
+    }).then(() => refresh());
+  });
+
+  async function refresh() {
+    try {
+      const shot = await fetch(base + "/shot?t=" + Date.now(), { credentials: "include", cache: "no-store" });
+      if (!shot.ok) {
+        misses += 1;
+        if (misses > 2) root.hidden = true;
+        return;
+      }
+      misses = 0;
+      root.hidden = false;
+      const blob = await shot.blob();
+      const url = URL.createObjectURL(blob);
+      if (previousUrl !== "") URL.revokeObjectURL(previousUrl);
+      previousUrl = url;
+      mini.src = url;
+      page.src = url;
+      const status = await fetch(base + "/status", { credentials: "include", cache: "no-store" });
+      if (status.ok) {
+        const body = await status.json();
+        if (body && typeof body.pageUrl === "string") {
+          try {
+            host.textContent = new URL(body.pageUrl).host;
+          } catch {
+            host.textContent = body.pageUrl;
+          }
+        }
+      }
+    } catch {
+      misses += 1;
+      if (misses > 2) root.hidden = true;
+    }
+  }
+
+  function place() {
+    const prompt = document.querySelector(".pg-prompt");
+    if (!prompt || !prompt.parentElement) return;
+    if (root.nextElementSibling === prompt) return;
+    prompt.parentElement.insertBefore(root, prompt);
+  }
+
+  function mountBrowser() {
+    place();
+    const observer = new MutationObserver(place);
+    observer.observe(document.body, { childList: true, subtree: true });
+    refresh();
+    window.setInterval(refresh, 1500);
+  }
+
+  if (document.body) mountBrowser();
+  else document.addEventListener("DOMContentLoaded", mountBrowser);
+})();
