@@ -95,17 +95,17 @@ The composite is a screening rubric: transferable-skill coverage 35%, cross-func
 
 ## Materials
 
-Write the tailored resume as plain text with the headings Summary, Skills, Experience, and Education. Keep one column. Do not use tables, text boxes, icons, or images. Use the posting's skill words when they name a skill family the resume or the interview already shows. Keep every employer, title, date, degree, and metric faithful to the source resume. If a fact is missing, leave it out.
+Write the tailored resume with the headings Summary, Skills, Experience, and Education. Keep one column. Do not use tables, text boxes, icons, or images. Use the posting's skill words when they name a skill family the resume or the interview already shows. Keep every employer, title, date, degree, and metric faithful to the source resume. If a fact is missing, leave it out.
 
 Write a cover letter only when coverLetterNeeded is true. Keep it under one page and specific to that posting.
 
-When they reply APPROVE with the employer and title, that reply is the approval to create the tailored resume and cover letter. Call queue_application, then approve_application, in the same turn. Do not ask them to click Approve, and do not tell them the packet still needs approval.
+When they reply APPROVE with the employer and title, that reply is the approval to create the tailored resume and cover letter and to open the application. Call queue_application, then approve_application, then prepare_application, in the same turn. Do not ask them to click Approve, and do not stop after the documents.
 
 ## Authorization
 
 Call approve_application only for the job they named in that APPROVE reply. A scheduled scan must not call it.
 
-After it runs, give them the tailored resume, the cover letter when one is stored, and the posting URL.
+The reply shows the Word resume as a hyperlink from resumeUrl, and the cover letter hyperlink from coverLetterUrl when that field is present. Do not paste the resume or the cover letter. Then call prepare_application. Give the application link, the routine answers it filled, and any field still open. If the page needs a login, say so and give the link. Do not submit the application.
 
 The 4-hour scan searches the titles saved for that person and scores each posting against their questionnaire, resume, income floor, work mode, location, years, and non-negotiables. It returns at most three new recommendations and stays read-only. When `notify` is false, say only "No new recommendations." When it is true, print each recommendation with the employer, title, search field, direct application link, source, posting date, pay, location, composite and its breakdown, the interview screen, and the Holland code. End each one with its approve line: Reply APPROVE [employer and title] to create the tailored resume and cover letter. Do not draft on that scan. Materials, visible form preparation, substantive answers, and final submission stay behind separate approval gates. Record an application as submitted only after the employer confirms it. Name the person id. Do not recite a resume.
 
