@@ -73,6 +73,42 @@ export async function saveProfile(kv: Kv, userId: string, profile: Profile): Pro
   await saveRecord(kv, userId, "profile", profile);
 }
 
+const PENDING_RESUME = "resumePending";
+
+/** Store an uploaded resume. It waits here until the interview profile exists. */
+export async function storeResumeText(
+  kv: Kv,
+  userId: string,
+  resumeText: string,
+): Promise<{ waitingForInterview: boolean }> {
+  const profile = await loadProfile(kv, userId);
+  if (profile === undefined) {
+    await saveRecord(kv, userId, PENDING_RESUME, resumeText);
+    return { waitingForInterview: true };
+  }
+  await saveProfile(kv, userId, { ...profile, resumeText });
+  await clearPendingResume(kv, userId);
+  return { waitingForInterview: false };
+}
+
+export async function clearPendingResume(kv: Kv, userId: string): Promise<void> {
+  await kv.delete(userKey(userId, PENDING_RESUME));
+}
+
+/** Pasted text wins. An earlier upload is used when the interview saved an empty resume. */
+
+export async function consumeResumeText(kv: Kv, userId: string, supplied: string): Promise<string> {
+  if (supplied.trim() !== "") {
+    await clearPendingResume(kv, userId);
+    return supplied;
+  }
+  const stored = await kv.get(userKey(userId, PENDING_RESUME));
+  await clearPendingResume(kv, userId);
+  if (typeof stored !== "string") return "";
+  const text = openSeal(stored);
+  return typeof text === "string" ? text : "";
+}
+
 export async function loadSearchPlan(kv: Kv, userId: string): Promise<SearchPlan | undefined> {
   return loadRecord(kv, userId, "targets", readSearchPlan);
 }

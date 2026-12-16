@@ -7,7 +7,7 @@ The playground address is the project folder name, printed when Victor starts. F
 ## What Victor does
 
 1. **Interview.** Twenty-five questions, one at a time, covering interests, work style, values, strengths, energy, environment, income, and non-negotiables.
-2. **Profile.** After the last answer he synthesizes a career profile and waits. A resume can be pasted before or after the interview.
+2. **Profile.** After the last answer he synthesizes a career profile and waits. Use Upload resume on the playground for a PDF, Word, or text file. Pasting the text still works.
 3. **Paths.** He suggests direct pivots and short-ramp pivots, with search titles and a labeled US market band.
 4. **Search.** On a schedule, and when you ask, he looks for listings, opens the posting page, and keeps a job only when that page still looks active.
 5. **Applications.** He can draft a tailored resume and cover letter. Nothing is treated as authorized until you confirm it, and nothing is treated as submitted until the employer confirms it.
@@ -53,7 +53,7 @@ Fill in `.env.local`. Do not commit it.
 
 | Variable | Purpose |
 | --- | --- |
-| `VICTOR_DATA_KEY` | 32-byte base64 key. Victor will not store a resume until this is set. |
+| `VICTOR_DATA_KEY` | 32-byte base64 key. Victor creates one in `.env.local` the first time it stores an interview or a resume. |
 | `VICTOR_USERS` | Comma-separated emails allowed to sign in. |
 | `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | Google sign-in. |
 | `MICROSOFT_CLIENT_ID` / `MICROSOFT_CLIENT_SECRET` | Microsoft sign-in. |

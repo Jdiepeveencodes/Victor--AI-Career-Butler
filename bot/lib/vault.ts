@@ -1,4 +1,6 @@
 import { createCipheriv, createDecipheriv, randomBytes } from "node:crypto";
+import { chmodSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 
 const PREFIX = "enc:v1:";
 
@@ -26,11 +28,72 @@ export function openSeal(stored: unknown): unknown {
 }
 
 function dataKey(): Buffer {
-  const raw = process.env.VICTOR_DATA_KEY?.trim() ?? "";
+  let raw = process.env.VICTOR_DATA_KEY?.trim() ?? "";
   if (raw === "") {
-    throw new Error("VICTOR_DATA_KEY is not set. Add a 32-byte key to .env.local and restart Victor.");
+    raw = materializeDataKey(join(process.cwd(), ".env.local"));
+    process.env.VICTOR_DATA_KEY = raw;
   }
+  return decodeDataKey(raw);
+}
+
+export function decodeDataKey(raw: string): Buffer {
   const key = Buffer.from(raw, "base64");
   if (key.length !== 32) throw new Error("VICTOR_DATA_KEY must be 32 bytes of base64.");
   return key;
+}
+
+/** Read a 32-byte key from an env file, or create one and store it there. */
+export function materializeDataKey(envPath: string): string {
+  let text = "";
+  try {
+    text = readFileSync(envPath, "utf8");
+  } catch {
+    text = "";
+  }
+  const current = envValue(text, "VICTOR_DATA_KEY");
+  if (current !== undefined && current !== "") return decodeDataKey(current).toString("base64");
+  const created = randomBytes(32).toString("base64");
+  writeFileSync(envPath, upsertEnv(text, "VICTOR_DATA_KEY", created), { mode: 0o600 });
+  try {
+    chmodSync(envPath, 0o600);
+  } catch {
+    // The file is already written. A filesystem that rejects chmod still keeps the key.
+  }
+  return created;
+}
+
+function envValue(text: string, name: string): string | undefined {
+  for (const line of text.split("\n")) {
+    const trimmed = line.trim();
+    if (trimmed === "" || trimmed.startsWith("#")) continue;
+    const eq = trimmed.indexOf("=");
+    if (eq < 0 || trimmed.slice(0, eq).trim() !== name) continue;
+    let value = trimmed.slice(eq + 1).trim();
+    if (
+      (value.startsWith('"') && value.endsWith('"')) ||
+      (value.startsWith("'") && value.endsWith("'"))
+    ) {
+      value = value.slice(1, -1);
+    }
+    return value;
+  }
+  return undefined;
+}
+
+function upsertEnv(text: string, name: string, value: string): string {
+  const lines = text === "" ? [] : text.split("\n");
+  let replaced = false;
+  const next = lines.map((line) => {
+    const trimmed = line.trim();
+    if (trimmed === "" || trimmed.startsWith("#")) return line;
+    const eq = trimmed.indexOf("=");
+    if (eq < 0 || trimmed.slice(0, eq).trim() !== name) return line;
+    replaced = true;
+    return `${name}=${value}`;
+  });
+  if (!replaced) {
+    if (next.length > 0 && next[next.length - 1] === "") next.pop();
+    next.push(`${name}=${value}`);
+  }
+  return `${next.join("\n").replace(/\n+$/, "")}\n`;
 }
