@@ -22,7 +22,7 @@ Configured feeds and boards:
 
 A lead from an aggregator is kept only when Victor can open the employer’s own application page. Indeed, LinkedIn, Monster, and the other large consumer boards do not offer a public listing feed, so they are logged as unavailable rather than scraped.
 
-Search rules, pay floors, declined employers, and the employer watchlist live in [`bot/lib/aml/rules.ts`](bot/lib/aml/rules.ts).
+Search rules, pay floors, declined employers, and the employer watchlist live in [`bot/lib/aml/rules.ts`](bot/lib/aml/rules.ts). The application skill itself is in [`skills/`](skills/): [`AML_Search_Rules.md`](skills/AML_Search_Rules.md), [`form-rules.md`](skills/form-rules.md), and [`Job_Application_Agent.md`](skills/Job_Application_Agent.md).
 
 ## Sign-in and privacy
 
@@ -96,6 +96,7 @@ bot/agent.ts            Agent definition
 bot/instructions.md     How Victor behaves
 bot/tools/              Profile, search, Notion, and application tools
 bot/lib/aml/rules.ts    Search rules and employer watchlist
+skills/                 Job-application skill (search rules, form rules, application agent)
 bot/schedules/          Four-hour job scan
 bot/channels/           Sign-in routes
 evals/                  Smoke eval
