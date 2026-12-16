@@ -1,9 +1,9 @@
 import { httpChannel } from "@grok/agent-sdk/channels";
 import { victorRouteAuth } from "../lib/http-auth.js";
 
-// A matching bearer token is that person, including from this PC.
-// A missing token on loopback can still open the playground, and tools then refuse to store personal records.
-// A wrong token does not become the shared local identity.
+// A verified email is that person.
+// During testing, this computer can store the questionnaire without Google or Microsoft.
+// A wrong token does not become the local test record.
 export default httpChannel({
   auth: victorRouteAuth(),
 });

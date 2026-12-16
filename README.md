@@ -25,7 +25,7 @@ Which roles are searched comes from the signed-in person's questionnaire and the
 
 ## Sign-in and privacy
 
-Each person signs in with Google or Microsoft. The playground shows the verified email. Only addresses in `VICTOR_USERS` can store a profile.
+Testing does not ask for Google or Microsoft. The questionnaire is stored on the local test record. The sign-in routes remain in the project. Set `SIGN_IN_REQUIRED` in `bot/lib/records.ts` to `true` when a verified email should be required again. Only addresses in `VICTOR_USERS` can store a profile once that flag is on.
 
 Resumes, interview answers, and saved matches are encrypted in local storage with `VICTOR_DATA_KEY`. Notion receives job rows and the owner email, not the resume. Session files stay on this machine under `%LOCALAPPDATA%\Victor`.
 
@@ -83,7 +83,7 @@ powershell -ExecutionPolicy Bypass -File "Victor - Career Butler\Install-Desktop
 
 That creates a Victor shortcut on the desktop, with `Victor - Career Butler/victor.ico`. Opening it runs `Victor - Career Butler/Victor.cmd` and then the playground. Leave that window open. Closing it stops the assistant and the scheduled scan.
 
-Sign in from the playground, say you’re ready, and answer the questions one at a time.
+Open the playground, say you’re ready, and answer the questions one at a time. Sign-in is not required during this test.
 
 ## Checks
 
