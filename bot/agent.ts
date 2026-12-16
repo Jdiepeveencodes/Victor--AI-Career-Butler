@@ -24,7 +24,6 @@ export default defineAgent({
       "data.usajobs.gov",
       "www.usajobs.gov",
       "*.greenhouse.io",
-      "oscarhealth.com",
       "*.lever.co",
       "*.ashbyhq.com",
       "*.workable.com",

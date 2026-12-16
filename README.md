@@ -18,11 +18,10 @@ Configured feeds and boards:
 
 - Jobicy, Remotive, Remote OK, We Work Remotely, and Himalayas
 - USAJobs, when `USAJOBS_API_KEY` and `USAJOBS_EMAIL` are set
-- Greenhouse, Lever, and Ashby boards listed in `bot/lib/aml/rules.ts`
 
 A lead from an aggregator is kept only when Victor can open the employer’s own application page. Indeed, LinkedIn, Monster, and the other large consumer boards do not offer a public listing feed, so they are logged as unavailable rather than scraped.
 
-Search rules, pay floors, declined employers, and the employer watchlist live in [`bot/lib/aml/rules.ts`](bot/lib/aml/rules.ts). The application skill itself is in [`skills/`](skills/): [`search-rules.md`](skills/search-rules.md), [`form-rules.md`](skills/form-rules.md), and [`job-application-agent.md`](skills/job-application-agent.md).
+Which roles are searched comes from the signed-in person's questionnaire and the three fields they saved. The rules are in [`skills/`](skills/): [`search-rules.md`](skills/search-rules.md), [`form-rules.md`](skills/form-rules.md), and [`job-application-agent.md`](skills/job-application-agent.md). Scoring lives in [`bot/lib/fit.ts`](bot/lib/fit.ts). Profile gates live in [`bot/lib/screen.ts`](bot/lib/screen.ts).
 
 ## Sign-in and privacy
 
@@ -87,7 +86,7 @@ npm run check
 npm test
 ```
 
-`npm run check` typechecks the project. `npm test` runs the listing filters: duplicate posts, closed pages, posting dates, location rules, pay floors, degree requirements, and application history.
+`npm run check` typechecks the project. `npm test` runs the profile gates: income floor, work mode, location, years, required credentials, and non-negotiables from the questionnaire.
 
 ## Layout
 
@@ -95,7 +94,9 @@ npm test
 bot/agent.ts            Agent definition
 bot/instructions.md     How Victor behaves
 bot/tools/              Profile, search, Notion, and application tools
-bot/lib/aml/rules.ts    Search rules and employer watchlist
+bot/lib/fit.ts         Composite score from the questionnaire
+bot/lib/screen.ts       Profile gates: pay, location, years, credentials, non-negotiables
+bot/lib/scan.ts         Scheduled search across the saved titles
 skills/                 search-rules.md, form-rules.md, job-application-agent.md
 bot/schedules/          Four-hour job scan
 bot/channels/           Sign-in routes
