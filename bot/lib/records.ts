@@ -95,6 +95,17 @@ export async function clearPendingResume(kv: Kv, userId: string): Promise<void> 
   await kv.delete(userKey(userId, PENDING_RESUME));
 }
 
+/** The resume on the profile, or an upload still waiting for the interview to be saved. */
+export async function storedResumeText(kv: Kv, userId: string): Promise<string> {
+  const profile = await loadProfile(kv, userId);
+  const onProfile = profile?.resumeText ?? "";
+  if (onProfile.trim().length >= 40) return onProfile;
+  const stored = await kv.get(userKey(userId, PENDING_RESUME));
+  if (typeof stored !== "string") return onProfile;
+  const text = openSeal(stored);
+  return typeof text === "string" ? text : onProfile;
+}
+
 /** Pasted text wins. An earlier upload is used when the interview saved an empty resume. */
 
 export async function consumeResumeText(kv: Kv, userId: string, supplied: string): Promise<string> {
