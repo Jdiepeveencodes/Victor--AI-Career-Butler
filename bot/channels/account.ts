@@ -3,7 +3,7 @@ import { defineChannel, GET } from "@grok/agent-sdk/channels";
 import * as z from "zod/v4";
 import { victorRouteAuth } from "../lib/http-auth.js";
 import { authorizeUrl, emailFromCode, oauthClient, type EmailProvider } from "../lib/oauth.js";
-import { signedInUser } from "../lib/records.js";
+import { SIGN_IN_REQUIRED, signedInUser } from "../lib/records.js";
 import { clearAuthCookie, readAuthCookie, writeAuthCookie, type OauthTicket } from "../lib/session.js";
 import { allowedEmails, normalizeEmail } from "../lib/users.js";
 
@@ -23,7 +23,8 @@ export default defineChannel({
       querySchema: z.object({}).catchall(z.string()),
       handler(_request, { auth }) {
         const user = signedInUser(auth);
-        return Response.json({ signedIn: user !== undefined, user: user ?? null });
+        const email = user !== undefined && user.includes("@") ? user : null;
+        return Response.json({ signedIn: email !== null, signInRequired: SIGN_IN_REQUIRED, user: email });
       },
     }),
     GET("/login", {

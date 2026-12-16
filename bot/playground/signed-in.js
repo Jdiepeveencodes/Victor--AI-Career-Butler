@@ -74,6 +74,11 @@
       const response = await fetch(`${base}/who`, { credentials: "include" });
       if (!response.ok) throw new Error("who");
       const body = await response.json();
+      if (body && body.signInRequired === false) {
+        root.hidden = true;
+        return;
+      }
+      root.hidden = false;
       if (body && body.signedIn === true && typeof body.user === "string" && body.user !== "") {
         name.textContent = body.user;
         dot.dataset.state = "in";
@@ -83,8 +88,9 @@
         return;
       }
     } catch {
-      // The account route is unavailable until Victor restarts.
+      return;
     }
+    root.hidden = false;
     name.textContent = "Not signed in";
     dot.dataset.state = "out";
     google.hidden = false;
@@ -112,6 +118,8 @@
     observer.observe(document.body, { childList: true, subtree: true });
     window.addEventListener("resize", place);
   }
+
+  root.hidden = true;
 
   function mount() {
     document.body.appendChild(root);

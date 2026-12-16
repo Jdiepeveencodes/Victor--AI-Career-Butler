@@ -24,6 +24,14 @@ import { openSeal, seal } from "./vault.js";
 export const SIGN_IN_REASON =
   "Use the sign-in control on the playground and sign in with Google or Microsoft, then try again. Victor keeps each verified email's interview, resume, and job board separate.";
 
+/**
+ * Testing phase. Google and Microsoft routes stay in the project.
+ * Set this to true to require a verified email before a profile can be saved.
+ */
+export const SIGN_IN_REQUIRED = false;
+
+export const LOCAL_TEST_ID = "local";
+
 type Kv = {
   get: (key: string) => Promise<unknown>;
   put: (key: string, value: JsonValue) => Promise<void>;
@@ -43,10 +51,14 @@ const LEGACY: Record<string, string> = {
   matches: MATCHES_KEY,
 };
 
-export function signedInUser(auth: AuthContext | null): string | undefined {
+export function signedInUser(auth: AuthContext | null, signInRequired = SIGN_IN_REQUIRED): string | undefined {
   if (auth === null || auth.principalType !== "user") return undefined;
   const id = auth.principalId;
-  return registeredIds().includes(id) ? id : undefined;
+  if (registeredIds().includes(id)) return id;
+  if (!signInRequired && id === LOCAL_TEST_ID && (auth.authenticator === "local-dev" || auth.authenticator === "local-dev-strict")) {
+    return LOCAL_TEST_ID;
+  }
+  return undefined;
 }
 
 export function isScheduleRunner(auth: AuthContext | null): boolean {

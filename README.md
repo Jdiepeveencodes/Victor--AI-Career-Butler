@@ -26,7 +26,7 @@ Search rules, pay floors, declined employers, and the employer watchlist live in
 
 ## Sign-in and privacy
 
-Each person signs in with Google or Microsoft. The playground shows the verified email. Only addresses in `VICTOR_USERS` can store a profile.
+Testing does not ask for Google or Microsoft. The questionnaire is stored on the local test record. The sign-in routes remain in the project. Set `SIGN_IN_REQUIRED` in `bot/lib/records.ts` to `true` when a verified email should be required again. Only addresses in `VICTOR_USERS` can store a profile once that flag is on.
 
 Resumes, interview answers, and saved matches are encrypted in local storage with `VICTOR_DATA_KEY`. Notion receives job rows and the owner email, not the resume. Session files stay on this machine under `%LOCALAPPDATA%\Victor`.
 
