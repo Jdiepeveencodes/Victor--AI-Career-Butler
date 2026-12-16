@@ -142,46 +142,59 @@
   root.id = "victor-resume";
   const style = document.createElement("style");
   style.textContent = `
-    #victor-resume { position: relative; display: flex; align-items: center; flex: none; font: 13px/1.2 ui-sans-serif, system-ui, sans-serif; color: #ececec; }
+    #victor-resume { display: flex; align-items: center; flex: none; font: 13px/1.2 ui-sans-serif, system-ui, sans-serif; color: #ececec; }
     #victor-resume button { border: 1px solid #3a3a3a; background: #2a2a2a; color: inherit; border-radius: 999px; padding: 5px 10px; cursor: pointer; }
     #victor-resume button:hover { border-color: #6a6a6a; }
     #victor-resume button:disabled { opacity: 0.6; cursor: progress; }
-    #victor-resume [data-note] { position: absolute; right: 0; bottom: calc(100% + 8px); width: 220px; padding: 6px 8px; border: 1px solid #3a3a3a; border-radius: 8px; background: #1c1c1c; color: #bdbdbd; white-space: normal; }
-    #victor-resume [data-note]:empty { display: none; }
-    #victor-resume [data-note][data-bad="1"] { color: #ffb4b4; }
+    #victor-resume button[data-bad="1"] { color: #ffb4b4; border-color: #6a3a3a; }
   `;
   const button = document.createElement("button");
   button.type = "button";
   button.textContent = "Upload";
   button.setAttribute("aria-label", "Upload resume");
-  const note = document.createElement("span");
-  note.dataset.note = "";
+  button.setAttribute("aria-live", "polite");
   const input = document.createElement("input");
   input.type = "file";
   input.accept = ".pdf,.docx,.txt,.md,.rtf,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain";
   input.hidden = true;
-  root.append(style, button, note, input);
+  root.append(style, button, input);
 
-  function setNote(message, bad) {
-    note.textContent = message;
-    note.dataset.bad = bad ? "1" : "0";
+  let resetTimer = 0;
+  function showStatus(label, title, bad) {
+    window.clearTimeout(resetTimer);
+    button.textContent = label;
+    if (title) button.title = title;
+    else button.removeAttribute("title");
+    if (bad) button.dataset.bad = "1";
+    else delete button.dataset.bad;
+    resetTimer = window.setTimeout(() => {
+      button.textContent = "Upload";
+      button.removeAttribute("title");
+      delete button.dataset.bad;
+    }, bad ? 6000 : 4000);
   }
 
-  button.addEventListener("click", () => input.click());
+  button.addEventListener("click", () => {
+    window.clearTimeout(resetTimer);
+    button.textContent = "Upload";
+    button.removeAttribute("title");
+    delete button.dataset.bad;
+    input.click();
+  });
   input.addEventListener("change", () => {
     const file = input.files && input.files[0];
     input.value = "";
     if (!file) return;
     if (file.size > 4_000_000) {
-      setNote("That file is larger than 4 MB.", true);
+      showStatus("Too big", "That file is larger than 4 MB.", true);
       return;
     }
     button.disabled = true;
-    setNote("Reading " + file.name, false);
+    button.textContent = "Reading";
     const reader = new FileReader();
     reader.onerror = () => {
       button.disabled = false;
-      setNote("Could not read that file.", true);
+      showStatus("Failed", "Could not read that file.", true);
     };
     reader.onload = async () => {
       try {
@@ -196,18 +209,14 @@
         });
         const body = await response.json().catch(() => null);
         if (!response.ok) {
-          setNote(body && body.error ? body.error : "Victor could not store that resume.", true);
+          const reason = body && body.error ? body.error : "Victor could not store that resume.";
+          showStatus("Failed", reason, true);
           return;
         }
-        if (body && body.waitingForInterview) {
-          setNote("Resume stored. Send a message and Victor will save the interview with it.", false);
-        } else if (body && body.trimmed) {
-          setNote("Resume saved. Victor kept the first part of a long file.", false);
-        } else {
-          setNote("Resume saved.", false);
-        }
+        const trimmed = body && body.trimmed ? "Victor kept the first part of a long file." : "";
+        showStatus("Stored", trimmed, false);
       } catch {
-        setNote("Victor could not store that resume.", true);
+        showStatus("Failed", "Victor could not store that resume.", true);
       } finally {
         button.disabled = false;
       }
