@@ -1,0 +1,107 @@
+# Victor — AI Career Butler
+
+Victor is a local career assistant. He interviews you one question at a time, keeps a private profile, searches live job listings, and prepares an application only after you approve it.
+
+The playground runs at [http://127.0.0.1:3000/victor/playground](http://127.0.0.1:3000/victor/playground).
+
+## What Victor does
+
+1. **Interview.** Twenty-five questions, one at a time, covering interests, work style, values, strengths, energy, environment, income, and non-negotiables.
+2. **Profile.** After the last answer he synthesizes a career profile and waits. A resume can be pasted before or after the interview.
+3. **Paths.** He suggests direct pivots and short-ramp pivots, with search titles and a labeled US market band.
+4. **Search.** On a schedule, and when you ask, he looks for listings, opens the posting page, and keeps a job only when that page still looks active.
+5. **Applications.** He can draft a tailored resume and cover letter. Nothing is treated as authorized until you confirm it, and nothing is treated as submitted until the employer confirms it.
+
+## Job sources
+
+Configured feeds and boards:
+
+- Jobicy, Remotive, Remote OK, We Work Remotely, and Himalayas
+- USAJobs, when `USAJOBS_API_KEY` and `USAJOBS_EMAIL` are set
+- Greenhouse, Lever, and Ashby boards listed in `bot/lib/aml/rules.ts`
+
+A lead from an aggregator is kept only when Victor can open the employer’s own application page. Indeed, LinkedIn, Monster, and the other large consumer boards do not offer a public listing feed, so they are logged as unavailable rather than scraped.
+
+Search rules, pay floors, declined employers, and the employer watchlist live in [`bot/lib/aml/rules.ts`](bot/lib/aml/rules.ts).
+
+## Sign-in and privacy
+
+Each person signs in with Google or Microsoft. The playground shows the verified email. Only addresses in `VICTOR_USERS` can store a profile.
+
+Resumes, interview answers, and saved matches are encrypted in local storage with `VICTOR_DATA_KEY`. Notion receives job rows and the owner email, not the resume. Session files stay on this machine under `%LOCALAPPDATA%\Victor`.
+
+## Schedule
+
+While the Victor window is open, a scan runs every four hours. The scheduler stores cron in UTC (`0 */4 * * *`). In Pacific standard time that is 12:00am, 4:00am, 8:00am, 12:00pm, 4:00pm, and 8:00pm. Pacific daylight time shifts those clock hours by one.
+
+If nothing new qualifies, the scan says `No new recommendations.` A scheduled scan does not draft or authorize an application.
+
+## Requirements
+
+- Node.js 22.13 or newer
+- A Cursor credential for model turns (`agent-sdk login` on this machine)
+- Windows, if you use the desktop shortcut
+
+## Setup
+
+```bash
+cd victor
+npm install
+copy .env.example .env.local
+```
+
+Fill in `.env.local`. Do not commit it.
+
+| Variable | Purpose |
+| --- | --- |
+| `VICTOR_DATA_KEY` | 32-byte base64 key. Victor will not store a resume until this is set. |
+| `VICTOR_USERS` | Comma-separated emails allowed to sign in. |
+| `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | Google sign-in. |
+| `MICROSOFT_CLIENT_ID` / `MICROSOFT_CLIENT_SECRET` | Microsoft sign-in. |
+| `NOTION_TOKEN` | Optional. Notion integration used to record matching jobs. |
+| `NOTION_DATABASE_ID` | Optional. Existing database. Victor can create one on first connect. |
+| `USAJOBS_API_KEY` / `USAJOBS_EMAIL` | Optional. Free federal job search. The email is the one registered on the key. |
+
+Google and Microsoft need this redirect URI on the OAuth client:
+
+```text
+http://127.0.0.1:3000/victor/v1/channels/account/callback
+```
+
+Use a **Web application** client. Leave JavaScript origins empty.
+
+Start Victor:
+
+```bash
+npm run dev
+```
+
+Or open the desktop shortcut, which runs `Victor - Career Butler/Victor.cmd`. Leave that window open. Closing it stops the assistant and the scheduled scan.
+
+Sign in from the playground, say you’re ready, and answer the questions one at a time.
+
+## Checks
+
+```bash
+npm run check
+npm test
+```
+
+`npm run check` typechecks the project. `npm test` runs the listing filters: duplicate posts, closed pages, posting dates, location rules, pay floors, degree requirements, and application history.
+
+## Layout
+
+```text
+bot/agent.ts            Agent definition
+bot/instructions.md     How Victor behaves
+bot/tools/              Profile, search, Notion, and application tools
+bot/lib/aml/rules.ts    Search rules and employer watchlist
+bot/schedules/          Four-hour job scan
+bot/channels/           Sign-in routes
+evals/                  Smoke eval
+Victor - Career Butler/ Windows launcher
+```
+
+## License
+
+Private project. All rights reserved unless a license file is added.

@@ -1,0 +1,182 @@
+import type { AuthContext, JsonValue } from "@grok/agent-sdk";
+import {
+  applicationKey,
+  BOARD_KEY,
+  DECISIONS_KEY,
+  MATCHES_KEY,
+  PROFILE_KEY,
+  readApplication,
+  readBoard,
+  readDecisions,
+  readMatches,
+  readProfile,
+  readSearchPlan,
+  TARGETS_KEY,
+  type ApplicationRecord,
+  type MatchSnapshot,
+  type Profile,
+  type SearchPlan,
+  type TrackedJob,
+} from "./store.js";
+import { registeredIds } from "./users.js";
+import { openSeal, seal } from "./vault.js";
+
+export const SIGN_IN_REASON =
+  "Use the sign-in control on the playground and sign in with Google or Microsoft, then try again. Victor keeps each verified email's interview, resume, and job board separate.";
+
+type Kv = {
+  get: (key: string) => Promise<unknown>;
+  put: (key: string, value: JsonValue) => Promise<void>;
+  delete: (key: string) => Promise<void>;
+};
+
+type Files = {
+  remove: (path: string, options?: { scope?: "deployment" }) => Promise<void>;
+  list: (prefix?: string, options?: { scope?: "deployment" }) => Promise<{ path: string }[]>;
+};
+
+const LEGACY: Record<string, string> = {
+  profile: PROFILE_KEY,
+  targets: TARGETS_KEY,
+  decisions: DECISIONS_KEY,
+  board: BOARD_KEY,
+  matches: MATCHES_KEY,
+};
+
+export function signedInUser(auth: AuthContext | null): string | undefined {
+  if (auth === null || auth.principalType !== "user") return undefined;
+  const id = auth.principalId;
+  return registeredIds().includes(id) ? id : undefined;
+}
+
+export function isScheduleRunner(auth: AuthContext | null): boolean {
+  return auth?.principalType === "runtime";
+}
+
+export async function loadProfile(kv: Kv, userId: string): Promise<Profile | undefined> {
+  return loadRecord(kv, userId, "profile", readProfile);
+}
+
+export async function saveProfile(kv: Kv, userId: string, profile: Profile): Promise<void> {
+  await saveRecord(kv, userId, "profile", profile);
+}
+
+export async function loadSearchPlan(kv: Kv, userId: string): Promise<SearchPlan | undefined> {
+  return loadRecord(kv, userId, "targets", readSearchPlan);
+}
+
+export async function saveSearchPlan(kv: Kv, userId: string, plan: SearchPlan): Promise<void> {
+  await saveRecord(kv, userId, "targets", plan);
+}
+
+export async function loadDecisions(kv: Kv, userId: string): Promise<Record<string, TrackedJob>> {
+  return (await loadRecord(kv, userId, "decisions", readDecisions)) ?? {};
+}
+
+export async function saveDecisions(kv: Kv, userId: string, decisions: Record<string, TrackedJob>): Promise<void> {
+  await saveRecord(kv, userId, "decisions", decisions);
+}
+
+export async function loadBoard(kv: Kv, userId: string): Promise<TrackedJob[]> {
+  return (await loadRecord(kv, userId, "board", readBoard)) ?? [];
+}
+
+export async function saveBoard(kv: Kv, userId: string, jobs: TrackedJob[]): Promise<void> {
+  await saveRecord(kv, userId, "board", jobs);
+}
+
+export async function loadMatches(kv: Kv, userId: string): Promise<MatchSnapshot | undefined> {
+  return loadRecord(kv, userId, "matches", readMatches);
+}
+
+export async function saveMatches(kv: Kv, userId: string, snapshot: MatchSnapshot): Promise<void> {
+  await saveRecord(kv, userId, "matches", snapshot);
+}
+
+export async function loadApplication(kv: Kv, userId: string, jobId: string): Promise<ApplicationRecord | undefined> {
+  const current = await kv.get(userKey(userId, `application:${jobId}`));
+  if (typeof current === "string") return readApplication(openSeal(current));
+  if (soleUser(userId)) {
+    const prior = await kv.get(userKey("jesse", `application:${jobId}`));
+    if (typeof prior === "string") {
+      const record = readApplication(openSeal(prior));
+      if (record !== undefined) {
+        await kv.put(userKey(userId, `application:${jobId}`), prior);
+        await kv.delete(userKey("jesse", `application:${jobId}`));
+        return record;
+      }
+    }
+  }
+  if (!soleUser(userId)) return undefined;
+  const legacy = await kv.get(applicationKey(jobId));
+  const record = readApplication(legacy);
+  if (record === undefined) return undefined;
+  await kv.put(userKey(userId, `application:${jobId}`), seal(legacy));
+  await kv.delete(applicationKey(jobId));
+  return record;
+}
+
+export async function saveApplication(kv: Kv, userId: string, record: ApplicationRecord): Promise<void> {
+  await kv.put(userKey(userId, `application:${record.jobId}`), seal(record));
+  await kv.delete(applicationKey(record.jobId));
+}
+
+export async function erasePlaintextCopies(files: Files): Promise<void> {
+  const scope = { scope: "deployment" as const };
+  await files.remove("profile/resume.txt", scope).catch(() => undefined);
+  let entries: { path: string }[] = [];
+  try {
+    entries = await files.list("applications", scope);
+  } catch {
+    entries = [];
+  }
+  for (const entry of entries) {
+    if (entry.path.endsWith(".json")) await files.remove(entry.path, scope).catch(() => undefined);
+  }
+}
+
+async function loadRecord<T>(
+  kv: Kv,
+  userId: string,
+  name: string,
+  parse: (value: unknown) => T | undefined,
+): Promise<T | undefined> {
+  const current = await kv.get(userKey(userId, name));
+  if (typeof current === "string") return parse(openSeal(current));
+  if (soleUser(userId)) {
+    const prior = await kv.get(userKey("jesse", name));
+    if (typeof prior === "string") {
+      const parsed = parse(openSeal(prior));
+      if (parsed !== undefined) {
+        await kv.put(userKey(userId, name), prior);
+        await kv.delete(userKey("jesse", name));
+        return parsed;
+      }
+    }
+  }
+  if (!soleUser(userId)) return undefined;
+  const legacyKey = LEGACY[name];
+  if (legacyKey === undefined) return undefined;
+  const legacy = await kv.get(legacyKey);
+  if (legacy === undefined) return undefined;
+  const parsed = parse(legacy);
+  if (parsed === undefined) return undefined;
+  await kv.put(userKey(userId, name), seal(legacy));
+  await kv.delete(legacyKey);
+  return parsed;
+}
+
+async function saveRecord(kv: Kv, userId: string, name: string, value: unknown): Promise<void> {
+  await kv.put(userKey(userId, name), seal(value));
+  const legacyKey = LEGACY[name];
+  if (legacyKey !== undefined && soleUser(userId)) await kv.delete(legacyKey);
+}
+
+function userKey(userId: string, name: string): string {
+  return `user:${userId}:${name}`;
+}
+
+function soleUser(userId: string): boolean {
+  const ids = registeredIds();
+  return ids.length === 1 && ids[0] === userId;
+}
