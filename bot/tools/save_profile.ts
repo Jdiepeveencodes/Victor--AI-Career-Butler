@@ -17,6 +17,7 @@ export default defineTool({
     1 means they want to avoid that work and 5 means they want to do it.
     Pass resumeText verbatim when they pasted one, or an empty string when they have not.
     An empty string keeps a resume they already uploaded.
+    The result includes resumeText. Use that text. Do not search the disk for the resume.
     Do not invent employers, titles, dates, or skills.
   `,
   effect: "idempotent",
@@ -63,6 +64,7 @@ export default defineTool({
       onetTitles: profile.onetTitles,
       scale: "Each Holland letter is the average of its two interview ratings, from 1 to 5. Higher means they want that kind of work.",
       resumeCharacters: profile.resumeText.trim().length,
+      resumeText: profile.resumeText,
     };
   },
 });

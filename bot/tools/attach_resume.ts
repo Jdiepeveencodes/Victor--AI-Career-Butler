@@ -7,6 +7,7 @@ export default defineTool({
   description: prompt`
     Store the resume on an interview that is already saved.
     Pass the resume verbatim. Do not invent employers, titles, dates, or skills.
+    The result includes resumeText. Use that text. Do not search the disk for the resume.
   `,
   effect: "idempotent",
   inputSchema: z.object({
@@ -22,6 +23,6 @@ export default defineTool({
     await saveProfile(ctx.host.kv, userId, { ...profile, resumeText });
     await clearPendingResume(ctx.host.kv, userId);
     await erasePlaintextCopies(ctx.host.files);
-    return { saved: true, headline: profile.headline, resumeCharacters: resumeText.length };
+    return { saved: true, headline: profile.headline, resumeCharacters: resumeText.length, resumeText };
   },
 });

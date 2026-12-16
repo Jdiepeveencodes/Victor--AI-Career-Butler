@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";
 import test from "node:test";
 import type { AuthContext } from "@grok/agent-sdk";
-import { consumeResumeText, LOCAL_TEST_ID, saveProfile, signedInUser, storeResumeText } from "./records.js";
+import { consumeResumeText, LOCAL_TEST_ID, saveProfile, signedInUser, storedResumeText, storeResumeText } from "./records.js";
 import type { Profile } from "./store.js";
 
 function auth(overrides: Partial<AuthContext> = {}): AuthContext {
@@ -48,11 +48,13 @@ test("an uploaded resume waits until the interview is saved, then fills an empty
     const resume = "Pharmacy technician since 2003. Personal banker with written operating procedures.";
     const waiting = await storeResumeText(kv, LOCAL_TEST_ID, resume);
     assert.equal(waiting.waitingForInterview, true);
+    assert.equal(await storedResumeText(kv, LOCAL_TEST_ID), resume);
     assert.equal(await consumeResumeText(kv, LOCAL_TEST_ID, ""), resume);
     await saveProfile(kv, LOCAL_TEST_ID, profile());
     const attached = await storeResumeText(kv, LOCAL_TEST_ID, resume);
     assert.equal(attached.waitingForInterview, false);
     assert.equal(await consumeResumeText(kv, LOCAL_TEST_ID, ""), "");
+    assert.equal(await storedResumeText(kv, LOCAL_TEST_ID), resume);
   } finally {
     if (previous === undefined) delete process.env.VICTOR_DATA_KEY;
     else process.env.VICTOR_DATA_KEY = previous;
