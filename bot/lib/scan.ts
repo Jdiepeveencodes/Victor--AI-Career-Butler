@@ -47,7 +47,7 @@ export async function runProfileScan(input: {
   const log: ProviderLog[] = [];
   for (const target of targets) {
     try {
-      const feed = await fetchListings(target.title);
+      const feed = await fetchListings(target.title, { location: input.profile.location });
       let added = 0;
       for (const listing of feed.listings) {
         if (seen.has(listing.id)) continue;
