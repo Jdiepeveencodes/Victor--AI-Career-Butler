@@ -18,6 +18,7 @@ export type BrowserPage = {
   pageUrl: string;
   title: string;
   needsSignIn: boolean;
+  hasFields: boolean;
   text: string;
 };
 
@@ -50,7 +51,10 @@ type SignInHandoff = PreparedApplication & {
   browserUrl?: string;
   pageUrl?: string;
   filled?: string[];
+  where?: string;
 };
+
+const IN_CHAT = "minimized in the chat, above the message box";
 
 /** Open the employer page when a sign-in or a human check hides the form. */
 export async function handoffSignIn(prepared: PreparedApplication, facts: ResumeFacts): Promise<SignInHandoff> {
@@ -64,6 +68,7 @@ export async function handoffSignIn(prepared: PreparedApplication, facts: Resume
         needsSignIn: true,
         browserUrl: browser.viewUrl,
         pageUrl: browser.pageUrl,
+        where: IN_CHAT,
         submitted: false as const,
       };
     }
@@ -75,11 +80,12 @@ export async function handoffSignIn(prepared: PreparedApplication, facts: Resume
       blocked: null,
       browserUrl: browser.viewUrl,
       pageUrl: browser.pageUrl,
+      where: IN_CHAT,
       filled,
       submitted: false as const,
     };
   } catch {
-    return { ...prepared, needsSignIn: true, browserUrl: browserViewUrl(), submitted: false as const };
+    return { ...prepared, needsSignIn: true, browserUrl: browserViewUrl(), where: IN_CHAT, submitted: false as const };
   }
 }
 
@@ -117,6 +123,7 @@ export async function readBrowser(): Promise<BrowserPage> {
     pageUrl: page.href,
     title: page.title,
     needsSignIn: pageNeedsSignIn(page),
+    hasFields: page.hasFields,
     text: text.slice(0, 1500),
   };
 }
@@ -181,6 +188,7 @@ async function connectBrowser(): Promise<void> {
       "--no-default-browser-check",
       "--password-store=basic",
       "--force-device-scale-factor=1",
+      "--headless=new",
       "--window-size=1280,800",
       `--user-data-dir=${PROFILE}`,
       `--remote-debugging-port=${DEBUG_PORT}`,

@@ -1,6 +1,6 @@
 import { defineChannel, GET, POST } from "@grok/agent-sdk/channels";
 import * as z from "zod/v4";
-import { browserShot, clickBrowser, typeBrowser } from "../lib/browser.js";
+import { browserShot, clickBrowser, readBrowser, typeBrowser } from "../lib/browser.js";
 import { victorRouteAuth } from "../lib/http-auth.js";
 
 const VIEW = `<!doctype html>
@@ -20,8 +20,8 @@ const VIEW = `<!doctype html>
 <body>
   <header>
     <strong>Victor browser.</strong>
-    Click a field, then type. Passwords stay in this browser and are not sent to the chat.
-    When the account is open, go back to Victor and reply continue.
+    This is the same page minimized in the chat. Click a field, then type. Passwords stay in this browser and are not sent to the chat.
+    When the account is open, reply continue.
   </header>
   <img id="page" alt="Application page" src="shot">
   <form id="keys">
@@ -57,6 +57,17 @@ export default defineChannel({
       querySchema: z.object({}),
       async handler() {
         return new Response(VIEW, { headers: { "content-type": "text/html; charset=utf-8" } });
+      },
+    }),
+    GET("/status", {
+      querySchema: z.object({}),
+      async handler() {
+        try {
+          const page = await readBrowser();
+          return Response.json({ title: page.title, pageUrl: page.pageUrl, needsSignIn: page.needsSignIn });
+        } catch {
+          return new Response("Victor's browser is not open.", { status: 404 });
+        }
       },
     }),
     GET("/shot", {

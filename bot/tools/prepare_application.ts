@@ -9,7 +9,8 @@ export default defineTool({
   description: prompt`
     Open the official application for a queued job and fill the routine fields the resume already answers.
     Call this in the same turn as approve_application, after the Word links are ready.
-    Do not submit the application. When browserUrl is present, the person finishes account sign-in in that browser and replies continue.
+    Do not submit the application. When browserUrl is present, the browser is minimized in the chat above the message box. Tell them to expand it and finish account sign-in there, then reply continue.
+    Do not send them to a separate Chrome tab.
     Do not ask for a password.
     A scheduled scan must not call this tool.
   `,
@@ -36,6 +37,7 @@ export default defineTool({
       blocked: prepared.blocked,
       browserUrl: prepared.browserUrl,
       pageUrl: prepared.pageUrl,
+      where: prepared.where,
       answers: prepared.answers,
       filled: prepared.filled ?? [],
       unanswered: prepared.unanswered,
