@@ -2,7 +2,7 @@
 
 Victor is a local career assistant. He interviews you one question at a time, keeps a private profile, searches live job listings, and prepares an application only after you approve it.
 
-The playground runs at [http://127.0.0.1:3000/victor/playground](http://127.0.0.1:3000/victor/playground).
+The playground address is the project folder name, printed when Victor starts. For this checkout it is [http://127.0.0.1:3000/Victor--AI-Career-Butler/playground](http://127.0.0.1:3000/Victor--AI-Career-Butler/playground). The home page at [http://127.0.0.1:3000/](http://127.0.0.1:3000/) links to it.
 
 ## What Victor does
 
@@ -65,7 +65,7 @@ Fill in `.env.local`. Do not commit it.
 Google and Microsoft need this redirect URI on the OAuth client:
 
 ```text
-http://127.0.0.1:3000/victor/v1/channels/account/callback
+http://127.0.0.1:3000/<project-folder>/v1/channels/account/callback
 ```
 
 Use a **Web application** client. Leave JavaScript origins empty.
