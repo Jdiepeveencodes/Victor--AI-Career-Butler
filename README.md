@@ -76,7 +76,13 @@ Start Victor:
 npm run dev
 ```
 
-Or open the desktop shortcut, which runs `Victor - Career Butler/Victor.cmd`. Leave that window open. Closing it stops the assistant and the scheduled scan.
+Place Victor on the desktop once, from the project folder:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File "Victor - Career Butler\Install-Desktop-Shortcut.ps1"
+```
+
+That creates a Victor shortcut on the desktop, with `Victor - Career Butler/victor.ico`. Opening it runs `Victor - Career Butler/Victor.cmd` and then the playground. Leave that window open. Closing it stops the assistant and the scheduled scan.
 
 Sign in from the playground, say you’re ready, and answer the questions one at a time.
 
