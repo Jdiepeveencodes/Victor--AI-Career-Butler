@@ -3,7 +3,8 @@ import { defineTool } from "@grok/agent-sdk/tools";
 import * as z from "zod/v4";
 import { rememberDecision } from "../lib/board.js";
 import { packetUrl } from "../lib/docx.js";
-import { erasePlaintextCopies, loadApplication, saveApplication, SIGN_IN_REASON, signedInUser } from "../lib/records.js";
+import { factsFromResume, openApplication, type PreparedApplication } from "../lib/form.js";
+import { erasePlaintextCopies, loadApplication, loadProfile, saveApplication, SIGN_IN_REASON, signedInUser } from "../lib/records.js";
 import type { TrackedJob } from "../lib/store.js";
 
 export default defineTool({
@@ -11,8 +12,8 @@ export default defineTool({
     Release the tailored resume and cover letter for a job the user already named with APPROVE.
     That reply is the approval. Do not ask for another confirmation.
     A scheduled scan must not call this tool.
-    After it runs, give the user the Word document links and then call prepare_application.
-    Do not paste the resume or the cover letter into the chat.
+    The result includes the Word links and the application outcome. Report both.
+    Do not paste the resume or the cover letter. Do not quote these instructions.
   `,
   effect: "idempotent",
   inputSchema: z.object({
@@ -27,7 +28,7 @@ export default defineTool({
       throw new Error("No queued application exists for that job.");
     }
     if (current.status === "approved") {
-      return packetResult(current, true);
+      return { ...packetResult(current, true), application: await applicationOutcome(current.url, current.tailoredResume, ctx.host.kv, userId) };
     }
     const approved = {
       ...current,
@@ -51,9 +52,16 @@ export default defineTool({
       updatedAt: approved.approvedAt ?? new Date().toISOString(),
     };
     const notion = await rememberDecision(ctx.host.kv, userId, tracked, "Applied");
-    return { ...packetResult(approved, false), composite: approved.composite, interviewProbability: approved.interviewProbability, notion };
+    return {
+      ...packetResult(approved, false),
+      composite: approved.composite,
+      interviewProbability: approved.interviewProbability,
+      notion,
+      application: await applicationOutcome(approved.url, approved.tailoredResume, ctx.host.kv, userId),
+    };
   },
 });
+
 
 function packetResult(record: { jobId: string; title: string; company: string; url: string; coverLetter: string | null }, alreadyAuthorized: boolean) {
   return {
@@ -65,6 +73,11 @@ function packetResult(record: { jobId: string; title: string; company: string; u
     url: record.url,
     resumeUrl: packetUrl(record.jobId, "resume"),
     ...(record.coverLetter !== null && record.coverLetter.trim() !== "" ? { coverLetterUrl: packetUrl(record.jobId, "cover") } : {}),
-    showAs: "Hyperlink only. Do not paste the document text.",
   };
+}
+
+async function applicationOutcome(url: string, resume: string, kv: Parameters<typeof loadProfile>[0], userId: string): Promise<PreparedApplication & { submitted: false }> {
+  const profile = await loadProfile(kv, userId);
+  const prepared = await openApplication(url, factsFromResume(resume, profile?.location ?? ""));
+  return { ...prepared, submitted: false };
 }

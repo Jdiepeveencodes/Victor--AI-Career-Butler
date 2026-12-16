@@ -39,4 +39,11 @@ test("a public form is filled from the resume, and a login page is not", () => {
   const login = prepareFromHtml("https://jobs.example.com/login", "Sign in to apply", facts);
   assert.equal(login.needsLogin, true);
   assert.deepEqual(login.answers, []);
+  const board = prepareFromHtml(
+    "https://jobicy.com/jobs/169272-energy-market-analyst-support",
+    `<a href="https://jobicy.com/jobs/169272-energy-market-analyst-support">Apply now</a><label>Job title, company or skill</label><script>cf-turnstile</script>`,
+    facts,
+  );
+  assert.match(board.blocked ?? "", /sign-in or a human check/);
+  assert.deepEqual(board.answers, []);
 });

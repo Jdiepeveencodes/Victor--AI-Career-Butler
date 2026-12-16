@@ -5,17 +5,46 @@ export type PreparedApplication = {
   needsLogin: boolean;
   answers: FormAnswer[];
   unanswered: string[];
+  /** Set when the page is a posting or a sign-in wall, not a form Victor can fill. */
+  blocked: string | null;
 };
 
 const LOGIN = /sign in to (see|view|continue|apply)|log in to (see|view|continue|apply)|create an account to apply/i;
+
+const PAGE_HEADERS = { accept: "text/html", "user-agent": "VictorCareerAgent/0.1" };
+
+/** Open a posting, follow one public apply link, and stop when the employer form is not on the page. */
+export async function openApplication(startUrl: string, facts: ResumeFacts): Promise<PreparedApplication> {
+  const first = await readPage(startUrl);
+  if (first === undefined) {
+    return { applicationUrl: startUrl, needsLogin: false, answers: [], unanswered: [], blocked: "The application page could not be opened." };
+  }
+  let prepared = prepareFromHtml(first.url, first.html, facts);
+  if (prepared.blocked === null && !prepared.needsLogin && prepared.applicationUrl !== first.url) {
+    const next = await readPage(prepared.applicationUrl);
+    if (next !== undefined) prepared = prepareFromHtml(next.url, next.html, facts);
+  }
+  return prepared;
+}
+
+async function readPage(url: string): Promise<{ url: string; html: string } | undefined> {
+  try {
+    const response = await fetch(url, { headers: PAGE_HEADERS, redirect: "follow", signal: AbortSignal.timeout(12000) });
+    return { url: response.url || url, html: await response.text() };
+  } catch {
+    return undefined;
+  }
+}
 
 /** Read a public application page and match routine fields to facts already on the resume. */
 export function prepareFromHtml(pageUrl: string, html: string, facts: ResumeFacts): PreparedApplication {
   const applicationUrl = applyUrl(html, pageUrl) ?? pageUrl;
   if (isLogin(pageUrl, html)) {
-    return { applicationUrl, needsLogin: true, answers: [], unanswered: [] };
+    return { applicationUrl, needsLogin: true, answers: [], unanswered: [], blocked: "The form needs a sign-in. Victor did not bypass it." };
   }
-  const labels = fieldLabels(html).slice(0, 24);
+  const labels = fieldLabels(html).filter((label) => !/job title, company or skill|search jobs/i.test(label)).slice(0, 24);
+  const blocked = hiddenApply(pageUrl, html, labels, applicationUrl);
+  if (blocked !== null) return { applicationUrl, needsLogin: false, answers: [], unanswered: [], blocked };
   const answers: FormAnswer[] = [];
   const unanswered: string[] = [];
   for (const label of labels) {
@@ -23,7 +52,16 @@ export function prepareFromHtml(pageUrl: string, html: string, facts: ResumeFact
     if (value === "") unanswered.push(label);
     else answers.push({ label, value });
   }
-  return { applicationUrl, needsLogin: false, answers, unanswered };
+  return { applicationUrl, needsLogin: false, answers, unanswered, blocked: null };
+}
+
+function hiddenApply(pageUrl: string, html: string, labels: string[], applicationUrl: string): string | null {
+  if (labels.length > 0) return null;
+  if (/cf-turnstile|turnstile|apply-auth|sign in|log in|create an account/i.test(html)) {
+    return "The job board does not show the employer form. Apply stays behind a sign-in or a human check. Victor did not bypass it.";
+  }
+  if (applicationUrl === pageUrl) return "This page is the posting, not the employer form. No application fields were on it.";
+  return null;
 }
 
 export type ResumeFacts = {
