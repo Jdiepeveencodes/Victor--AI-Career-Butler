@@ -1,0 +1,1286 @@
+# Career Ledger | Job discovery sources
+# Standalone configuration. A runner must load it to perform searches.
+# Edit a source's enabled flag, frequency, priority or industry tags independently.
+# URLs are discovery starting points or domain hints, not API endpoints.
+# A source marked enabled is selected for search, not certified reachable.
+schema_version: 1
+timezone: America/Los_Angeles
+scope: discovery_only
+search:
+  query_input: active_search_profile
+  # For each due source, combine the active profile's role terms and geography
+  # with site:<domain>. Honor source access rules. Never bypass login or paywalls.
+  method: public_web_search
+  # Restrict primary domains to the URL path when supplied. Match employer names on shared hosts.
+  restrict_to_url_path: true
+  industry_filter: match_any_profile_tag_or_all
+  # Local government examples use Washington. Override these with the active geography.
+  apply_profile_geography: true
+  priority_order: [high, normal, low]
+  interval_unit: hours
+  due_from: last_successful_search
+  first_run_when_timestamp_null: true
+  failure_policy: record_failure_and_continue
+  credentials_in_file: false
+  verify_active_employer_posting: true
+  apply_profile_filters_before_scoring: true
+  allow_application_actions: false
+  # Tracking databases and mailbox integrations are configured separately.
+  discovery_only_sources: [general, remote, specialist]
+  # An ATS or government listing must be tied to the hiring employer.
+  acceptable_verification: [employer_careers, employer_authorized_ats, official_government_posting]
+
+measurement:
+  # Write mutable counters to separate storage keyed by source id and profile id.
+  # Source metrics below initialize a new profile once. Never reset on reload.
+  storage: external
+  timestamp_format: ISO-8601
+  api_availability_values: [unknown, available, unavailable, restricted]
+  # unknown means no integration assessment has been made.
+  authentication_scope: public_search_only
+  # A successful search can return zero jobs. A failed search leaves the timestamp unchanged.
+  deduplicate_by: [employer_and_requisition, canonical_posting_url]
+  ambiguous_match: manual_review
+  attribution: first_discovery
+  simultaneous_discovery_tiebreak: [priority, source_id]
+  jobs_discovered: distinct_postings_seen_by_source_across_runs
+  unique_qualified_jobs: distinct_attributed_jobs_passing_all_profile_filters_and_score_threshold
+  applications: distinct_attributed_confirmed_submissions
+  interviews: distinct_submitted_jobs_with_at_least_one_confirmed_interview_booking
+  # Use the same submission cohort for both counts. Track cancellations separately.
+  application_to_interview_rate: 'interviews / applications'
+  rate_unit: fraction
+  zero_applications_rate: null
+
+sources:
+
+  # GENERAL
+
+  - id: linkedin_jobs
+    name: LinkedIn Jobs
+    category: general
+    industries:
+    - all
+    url: https://www.linkedin.com/jobs/
+    search_domains:
+    - linkedin.com
+    search_method: public_web_search
+    api_availability: unknown
+    authentication_required: false
+    frequency_hours: 4
+    priority: high
+    enabled: true
+    last_successful_search: null
+    jobs_discovered: 0
+    unique_qualified_jobs: 0
+    applications: 0
+    interviews: 0
+    application_to_interview_rate: null
+
+  - id: indeed
+    name: Indeed
+    category: general
+    industries:
+    - all
+    url: https://www.indeed.com/jobs
+    search_domains:
+    - indeed.com
+    search_method: public_web_search
+    api_availability: unknown
+    authentication_required: false
+    frequency_hours: 4
+    priority: high
+    enabled: true
+    last_successful_search: null
+    jobs_discovered: 0
+    unique_qualified_jobs: 0
+    applications: 0
+    interviews: 0
+    application_to_interview_rate: null
+
+  - id: glassdoor
+    name: Glassdoor
+    category: general
+    industries:
+    - all
+    url: https://www.glassdoor.com/Job/
+    search_domains:
+    - glassdoor.com
+    search_method: public_web_search
+    api_availability: unknown
+    authentication_required: false
+    frequency_hours: 12
+    priority: normal
+    enabled: true
+    last_successful_search: null
+    jobs_discovered: 0
+    unique_qualified_jobs: 0
+    applications: 0
+    interviews: 0
+    application_to_interview_rate: null
+
+  - id: ziprecruiter
+    name: ZipRecruiter
+    category: general
+    industries:
+    - all
+    url: https://www.ziprecruiter.com
+    search_domains:
+    - ziprecruiter.com
+    search_method: public_web_search
+    api_availability: unknown
+    authentication_required: false
+    frequency_hours: 12
+    priority: normal
+    enabled: true
+    last_successful_search: null
+    jobs_discovered: 0
+    unique_qualified_jobs: 0
+    applications: 0
+    interviews: 0
+    application_to_interview_rate: null
+
+  - id: monster
+    name: Monster
+    category: general
+    industries:
+    - all
+    url: https://www.monster.com
+    search_domains:
+    - monster.com
+    search_method: public_web_search
+    api_availability: unknown
+    authentication_required: false
+    frequency_hours: 24
+    priority: low
+    enabled: true
+    last_successful_search: null
+    jobs_discovered: 0
+    unique_qualified_jobs: 0
+    applications: 0
+    interviews: 0
+    application_to_interview_rate: null
+
+  - id: careerbuilder
+    name: CareerBuilder
+    category: general
+    industries:
+    - all
+    url: https://www.careerbuilder.com
+    search_domains: []
+    search_method: manual_review
+    api_availability: unknown
+    authentication_required: null
+    frequency_hours: 24
+    priority: low
+    enabled: false
+    note: Verify standalone job search availability before enabling.
+    last_successful_search: null
+    jobs_discovered: 0
+    unique_qualified_jobs: 0
+    applications: 0
+    interviews: 0
+    application_to_interview_rate: null
+
+  - id: simplyhired
+    name: SimplyHired
+    category: general
+    industries:
+    - all
+    url: https://www.simplyhired.com
+    search_domains:
+    - simplyhired.com
+    search_method: public_web_search
+    api_availability: unknown
+    authentication_required: false
+    frequency_hours: 24
+    priority: low
+    enabled: true
+    last_successful_search: null
+    jobs_discovered: 0
+    unique_qualified_jobs: 0
+    applications: 0
+    interviews: 0
+    application_to_interview_rate: null
+
+  - id: google_jobs
+    name: Google Jobs
+    category: general
+    industries:
+    - all
+    url: https://www.google.com/search
+    search_domains: []
+    search_method: manual_review
+    api_availability: unknown
+    authentication_required: null
+    frequency_hours: 24
+    priority: low
+    enabled: false
+    note: Requires a dedicated search interface. Do not use a site:google.com query.
+    last_successful_search: null
+    jobs_discovered: 0
+    unique_qualified_jobs: 0
+    applications: 0
+    interviews: 0
+    application_to_interview_rate: null
+
+  - id: built_in
+    name: Built In
+    category: general
+    industries:
+    - all
+    url: https://builtin.com/jobs
+    search_domains:
+    - builtin.com
+    search_method: public_web_search
+    api_availability: unknown
+    authentication_required: false
+    frequency_hours: 4
+    priority: high
+    enabled: true
+    last_successful_search: null
+    jobs_discovered: 0
+    unique_qualified_jobs: 0
+    applications: 0
+    interviews: 0
+    application_to_interview_rate: null
+
+  - id: wellfound
+    name: Wellfound
+    category: general
+    industries:
+    - all
+    url: https://wellfound.com/jobs
+    search_domains:
+    - wellfound.com
+    search_method: public_web_search
+    api_availability: unknown
+    authentication_required: false
+    frequency_hours: 12
+    priority: normal
+    enabled: true
+    last_successful_search: null
+    jobs_discovered: 0
+    unique_qualified_jobs: 0
+    applications: 0
+    interviews: 0
+    application_to_interview_rate: null
+
+  - id: welcome_to_the_jungle
+    name: Welcome to the Jungle
+    category: general
+    industries:
+    - all
+    url: https://www.welcometothejungle.com
+    search_domains:
+    - welcometothejungle.com
+    search_method: public_web_search
+    api_availability: unknown
+    authentication_required: false
+    frequency_hours: 12
+    priority: normal
+    enabled: true
+    last_successful_search: null
+    jobs_discovered: 0
+    unique_qualified_jobs: 0
+    applications: 0
+    interviews: 0
+    application_to_interview_rate: null
+
+  # REMOTE
+
+  - id: remote_co
+    name: Remote.co
+    category: remote
+    industries:
+    - all
+    url: https://remote.co/remote-jobs/
+    search_domains:
+    - remote.co
+    search_method: public_web_search
+    api_availability: unknown
+    authentication_required: false
+    frequency_hours: 12
+    priority: normal
+    enabled: true
+    last_successful_search: null
+    jobs_discovered: 0
+    unique_qualified_jobs: 0
+    applications: 0
+    interviews: 0
+    application_to_interview_rate: null
+
+  - id: we_work_remotely
+    name: We Work Remotely
+    category: remote
+    industries:
+    - all
+    url: https://weworkremotely.com
+    search_domains:
+    - weworkremotely.com
+    search_method: public_web_search
+    api_availability: unknown
+    authentication_required: false
+    frequency_hours: 12
+    priority: normal
+    enabled: true
+    last_successful_search: null
+    jobs_discovered: 0
+    unique_qualified_jobs: 0
+    applications: 0
+    interviews: 0
+    application_to_interview_rate: null
+
+  - id: remote_ok
+    name: Remote OK
+    category: remote
+    industries:
+    - all
+    url: https://remoteok.com
+    search_domains:
+    - remoteok.com
+    search_method: public_web_search
+    api_availability: unknown
+    authentication_required: false
+    frequency_hours: 12
+    priority: normal
+    enabled: true
+    last_successful_search: null
+    jobs_discovered: 0
+    unique_qualified_jobs: 0
+    applications: 0
+    interviews: 0
+    application_to_interview_rate: null
+
+  - id: jobgether
+    name: Jobgether
+    category: remote
+    industries:
+    - all
+    url: https://jobgether.com
+    search_domains:
+    - jobgether.com
+    search_method: public_web_search
+    api_availability: unknown
+    authentication_required: false
+    frequency_hours: 4
+    priority: high
+    enabled: true
+    last_successful_search: null
+    jobs_discovered: 0
+    unique_qualified_jobs: 0
+    applications: 0
+    interviews: 0
+    application_to_interview_rate: null
+
+  - id: working_nomads
+    name: Working Nomads
+    category: remote
+    industries:
+    - all
+    url: https://www.workingnomads.com/jobs
+    search_domains:
+    - workingnomads.com
+    search_method: public_web_search
+    api_availability: unknown
+    authentication_required: false
+    frequency_hours: 12
+    priority: normal
+    enabled: true
+    last_successful_search: null
+    jobs_discovered: 0
+    unique_qualified_jobs: 0
+    applications: 0
+    interviews: 0
+    application_to_interview_rate: null
+
+  - id: remotive
+    name: Remotive
+    category: remote
+    industries:
+    - all
+    url: https://remotive.com/remote-jobs
+    search_domains:
+    - remotive.com
+    search_method: public_web_search
+    api_availability: unknown
+    authentication_required: false
+    frequency_hours: 12
+    priority: normal
+    enabled: true
+    last_successful_search: null
+    jobs_discovered: 0
+    unique_qualified_jobs: 0
+    applications: 0
+    interviews: 0
+    application_to_interview_rate: null
+
+  - id: hiringcafe
+    name: HiringCafe
+    category: remote
+    industries:
+    - all
+    url: https://hiring.cafe
+    search_domains:
+    - hiring.cafe
+    search_method: public_web_search
+    api_availability: unknown
+    authentication_required: false
+    frequency_hours: 12
+    priority: normal
+    enabled: true
+    last_successful_search: null
+    jobs_discovered: 0
+    unique_qualified_jobs: 0
+    applications: 0
+    interviews: 0
+    application_to_interview_rate: null
+
+  # ATS
+
+  - id: greenhouse
+    name: Greenhouse
+    category: ats
+    industries:
+    - all
+    url: https://job-boards.greenhouse.io
+    search_domains:
+    - job-boards.greenhouse.io
+    - boards.greenhouse.io
+    - job-boards.eu.greenhouse.io
+    search_method: public_web_search
+    api_availability: unknown
+    authentication_required: false
+    frequency_hours: 4
+    priority: high
+    enabled: true
+    last_successful_search: null
+    jobs_discovered: 0
+    unique_qualified_jobs: 0
+    applications: 0
+    interviews: 0
+    application_to_interview_rate: null
+
+  - id: workday
+    name: Workday
+    category: ats
+    industries:
+    - all
+    url: https://myworkdayjobs.com
+    search_domains:
+    - myworkdayjobs.com
+    - myworkdaysite.com
+    search_method: public_web_search
+    api_availability: unknown
+    authentication_required: false
+    frequency_hours: 4
+    priority: high
+    enabled: true
+    last_successful_search: null
+    jobs_discovered: 0
+    unique_qualified_jobs: 0
+    applications: 0
+    interviews: 0
+    application_to_interview_rate: null
+
+  - id: lever
+    name: Lever
+    category: ats
+    industries:
+    - all
+    url: https://jobs.lever.co
+    search_domains:
+    - jobs.lever.co
+    - jobs.eu.lever.co
+    search_method: public_web_search
+    api_availability: unknown
+    authentication_required: false
+    frequency_hours: 4
+    priority: high
+    enabled: true
+    last_successful_search: null
+    jobs_discovered: 0
+    unique_qualified_jobs: 0
+    applications: 0
+    interviews: 0
+    application_to_interview_rate: null
+
+  - id: ashby
+    name: Ashby
+    category: ats
+    industries:
+    - all
+    url: https://jobs.ashbyhq.com
+    search_domains:
+    - jobs.ashbyhq.com
+    search_method: public_web_search
+    api_availability: unknown
+    authentication_required: false
+    frequency_hours: 4
+    priority: high
+    enabled: true
+    last_successful_search: null
+    jobs_discovered: 0
+    unique_qualified_jobs: 0
+    applications: 0
+    interviews: 0
+    application_to_interview_rate: null
+
+  - id: icims
+    name: iCIMS
+    category: ats
+    industries:
+    - all
+    url: https://icims.com
+    search_domains:
+    - icims.com
+    search_method: public_web_search
+    api_availability: unknown
+    authentication_required: false
+    frequency_hours: 4
+    priority: high
+    enabled: true
+    last_successful_search: null
+    jobs_discovered: 0
+    unique_qualified_jobs: 0
+    applications: 0
+    interviews: 0
+    application_to_interview_rate: null
+
+  - id: smartrecruiters
+    name: SmartRecruiters
+    category: ats
+    industries:
+    - all
+    url: https://jobs.smartrecruiters.com
+    search_domains:
+    - jobs.smartrecruiters.com
+    search_method: public_web_search
+    api_availability: unknown
+    authentication_required: false
+    frequency_hours: 12
+    priority: normal
+    enabled: true
+    last_successful_search: null
+    jobs_discovered: 0
+    unique_qualified_jobs: 0
+    applications: 0
+    interviews: 0
+    application_to_interview_rate: null
+
+  - id: oracle_taleo
+    name: Oracle Taleo
+    category: ats
+    industries:
+    - all
+    url: https://taleo.net
+    search_domains:
+    - taleo.net
+    - oraclecloud.com
+    search_method: public_web_search
+    api_availability: unknown
+    authentication_required: false
+    frequency_hours: 12
+    priority: normal
+    enabled: true
+    last_successful_search: null
+    jobs_discovered: 0
+    unique_qualified_jobs: 0
+    applications: 0
+    interviews: 0
+    application_to_interview_rate: null
+
+  - id: sap_successfactors
+    name: SAP SuccessFactors
+    category: ats
+    industries:
+    - all
+    url: https://successfactors.com
+    search_domains:
+    - successfactors.com
+    - successfactors.eu
+    search_method: public_web_search
+    api_availability: unknown
+    authentication_required: false
+    frequency_hours: 12
+    priority: normal
+    enabled: true
+    last_successful_search: null
+    jobs_discovered: 0
+    unique_qualified_jobs: 0
+    applications: 0
+    interviews: 0
+    application_to_interview_rate: null
+
+  - id: bamboohr
+    name: BambooHR
+    category: ats
+    industries:
+    - all
+    url: https://bamboohr.com
+    search_domains:
+    - bamboohr.com
+    search_method: public_web_search
+    api_availability: unknown
+    authentication_required: false
+    frequency_hours: 12
+    priority: normal
+    enabled: true
+    last_successful_search: null
+    jobs_discovered: 0
+    unique_qualified_jobs: 0
+    applications: 0
+    interviews: 0
+    application_to_interview_rate: null
+
+  - id: jobvite
+    name: Jobvite
+    category: ats
+    industries:
+    - all
+    url: https://jobs.jobvite.com
+    search_domains:
+    - jobs.jobvite.com
+    search_method: public_web_search
+    api_availability: unknown
+    authentication_required: false
+    frequency_hours: 12
+    priority: normal
+    enabled: true
+    last_successful_search: null
+    jobs_discovered: 0
+    unique_qualified_jobs: 0
+    applications: 0
+    interviews: 0
+    application_to_interview_rate: null
+
+  - id: ukg
+    name: UKG
+    category: ats
+    industries:
+    - all
+    url: https://recruiting.ultipro.com
+    search_domains:
+    - recruiting.ultipro.com
+    - recruiting2.ultipro.com
+    - ukg.net
+    search_method: public_web_search
+    api_availability: unknown
+    authentication_required: false
+    frequency_hours: 12
+    priority: normal
+    enabled: true
+    last_successful_search: null
+    jobs_discovered: 0
+    unique_qualified_jobs: 0
+    applications: 0
+    interviews: 0
+    application_to_interview_rate: null
+
+  - id: adp
+    name: ADP
+    category: ats
+    industries:
+    - all
+    url: https://workforcenow.adp.com
+    search_domains:
+    - workforcenow.adp.com
+    search_method: public_web_search
+    api_availability: unknown
+    authentication_required: false
+    frequency_hours: 12
+    priority: normal
+    enabled: true
+    last_successful_search: null
+    jobs_discovered: 0
+    unique_qualified_jobs: 0
+    applications: 0
+    interviews: 0
+    application_to_interview_rate: null
+
+  - id: paylocity
+    name: Paylocity
+    category: ats
+    industries:
+    - all
+    url: https://recruiting.paylocity.com
+    search_domains:
+    - recruiting.paylocity.com
+    search_method: public_web_search
+    api_availability: unknown
+    authentication_required: false
+    frequency_hours: 12
+    priority: normal
+    enabled: true
+    last_successful_search: null
+    jobs_discovered: 0
+    unique_qualified_jobs: 0
+    applications: 0
+    interviews: 0
+    application_to_interview_rate: null
+
+  - id: avionte
+    name: Avionté
+    category: ats
+    industries:
+    - all
+    url: https://hire.myavionte.com
+    search_domains:
+    - hire.myavionte.com
+    search_method: public_web_search
+    api_availability: unknown
+    authentication_required: false
+    frequency_hours: 12
+    priority: normal
+    enabled: true
+    last_successful_search: null
+    jobs_discovered: 0
+    unique_qualified_jobs: 0
+    applications: 0
+    interviews: 0
+    application_to_interview_rate: null
+
+  - id: eightfold
+    name: Eightfold
+    category: ats
+    industries:
+    - all
+    url: https://eightfold.ai
+    search_domains:
+    - eightfold.ai
+    search_method: public_web_search
+    api_availability: unknown
+    authentication_required: false
+    frequency_hours: 12
+    priority: normal
+    enabled: true
+    last_successful_search: null
+    jobs_discovered: 0
+    unique_qualified_jobs: 0
+    applications: 0
+    interviews: 0
+    application_to_interview_rate: null
+
+  - id: phenom
+    name: Phenom
+    category: ats
+    industries:
+    - all
+    url: https://phenompeople.com
+    search_domains:
+    - phenompeople.com
+    search_method: public_web_search
+    api_availability: unknown
+    authentication_required: false
+    frequency_hours: 24
+    priority: low
+    enabled: true
+    last_successful_search: null
+    jobs_discovered: 0
+    unique_qualified_jobs: 0
+    applications: 0
+    interviews: 0
+    application_to_interview_rate: null
+
+  # GOVERNMENT
+
+  - id: usajobs
+    name: USAJOBS
+    category: government
+    industries:
+    - public_sector
+    url: https://www.usajobs.gov
+    search_domains:
+    - usajobs.gov
+    search_method: public_web_search
+    api_availability: unknown
+    authentication_required: false
+    frequency_hours: 12
+    priority: normal
+    enabled: true
+    last_successful_search: null
+    jobs_discovered: 0
+    unique_qualified_jobs: 0
+    applications: 0
+    interviews: 0
+    application_to_interview_rate: null
+
+  - id: governmentjobs
+    name: GovernmentJobs
+    category: government
+    industries:
+    - public_sector
+    url: https://www.governmentjobs.com
+    search_domains:
+    - governmentjobs.com
+    search_method: public_web_search
+    api_availability: unknown
+    authentication_required: false
+    frequency_hours: 12
+    priority: normal
+    enabled: true
+    last_successful_search: null
+    jobs_discovered: 0
+    unique_qualified_jobs: 0
+    applications: 0
+    interviews: 0
+    application_to_interview_rate: null
+
+  - id: washington_state_careers
+    name: Washington state careers
+    category: government
+    industries:
+    - public_sector
+    url: https://www.careers.wa.gov
+    search_domains:
+    - careers.wa.gov
+    search_method: public_web_search
+    api_availability: unknown
+    authentication_required: false
+    frequency_hours: 12
+    priority: normal
+    enabled: true
+    last_successful_search: null
+    jobs_discovered: 0
+    unique_qualified_jobs: 0
+    applications: 0
+    interviews: 0
+    application_to_interview_rate: null
+
+  - id: clallam_county
+    name: Clallam County
+    category: government
+    industries:
+    - public_sector
+    url: https://www.clallamcountywa.gov
+    search_domains:
+    - clallamcountywa.gov
+    search_method: public_web_search
+    api_availability: unknown
+    authentication_required: false
+    frequency_hours: 24
+    priority: low
+    enabled: true
+    last_successful_search: null
+    jobs_discovered: 0
+    unique_qualified_jobs: 0
+    applications: 0
+    interviews: 0
+    application_to_interview_rate: null
+
+  - id: city_of_sequim
+    name: City of Sequim
+    category: government
+    industries:
+    - public_sector
+    url: https://www.sequimwa.gov
+    search_domains:
+    - sequimwa.gov
+    search_method: public_web_search
+    api_availability: unknown
+    authentication_required: false
+    frequency_hours: 24
+    priority: low
+    enabled: true
+    last_successful_search: null
+    jobs_discovered: 0
+    unique_qualified_jobs: 0
+    applications: 0
+    interviews: 0
+    application_to_interview_rate: null
+
+  - id: city_of_port_angeles
+    name: City of Port Angeles
+    category: government
+    industries:
+    - public_sector
+    url: https://www.cityofpa.us
+    search_domains:
+    - cityofpa.us
+    search_method: public_web_search
+    api_availability: unknown
+    authentication_required: false
+    frequency_hours: 24
+    priority: low
+    enabled: true
+    last_successful_search: null
+    jobs_discovered: 0
+    unique_qualified_jobs: 0
+    applications: 0
+    interviews: 0
+    application_to_interview_rate: null
+
+  # SPECIALIST
+
+  - id: acfe_career_center
+    name: ACFE Career Center
+    category: specialist
+    industries:
+    - fraud
+    - investigations
+    url: https://careers.acfe.com
+    search_domains:
+    - careers.acfe.com
+    search_method: public_web_search
+    api_availability: unknown
+    authentication_required: false
+    frequency_hours: 4
+    priority: high
+    enabled: true
+    last_successful_search: null
+    jobs_discovered: 0
+    unique_qualified_jobs: 0
+    applications: 0
+    interviews: 0
+    application_to_interview_rate: null
+
+  - id: acams_career_center
+    name: ACAMS Career Center
+    category: specialist
+    industries:
+    - financial_crime
+    - compliance
+    url: https://www.acams.org/en/help-center/career-center
+    search_domains: []
+    search_method: manual_review
+    api_availability: unknown
+    authentication_required: null
+    frequency_hours: 24
+    priority: low
+    enabled: false
+    note: Help page only. Confirm job board URL and access requirements before enabling.
+    last_successful_search: null
+    jobs_discovered: 0
+    unique_qualified_jobs: 0
+    applications: 0
+    interviews: 0
+    application_to_interview_rate: null
+
+  - id: american_bankers_association
+    name: American Bankers Association
+    category: specialist
+    industries:
+    - banking
+    url: https://www.aba.com/experts-peers/job-board
+    search_domains:
+    - aba.com
+    search_method: public_web_search
+    api_availability: unknown
+    authentication_required: false
+    frequency_hours: 12
+    priority: normal
+    enabled: true
+    last_successful_search: null
+    jobs_discovered: 0
+    unique_qualified_jobs: 0
+    applications: 0
+    interviews: 0
+    application_to_interview_rate: null
+
+  - id: cuinsight_jobs
+    name: CUInsight Jobs
+    category: specialist
+    industries:
+    - credit_unions
+    url: https://www.cuinsight.com/jobs/
+    search_domains:
+    - cuinsight.com
+    search_method: public_web_search
+    api_availability: unknown
+    authentication_required: false
+    frequency_hours: 12
+    priority: normal
+    enabled: true
+    last_successful_search: null
+    jobs_discovered: 0
+    unique_qualified_jobs: 0
+    applications: 0
+    interviews: 0
+    application_to_interview_rate: null
+
+  - id: great_insurance_jobs
+    name: Great Insurance Jobs
+    category: specialist
+    industries:
+    - insurance
+    url: https://www.greatinsurancejobs.com
+    search_domains:
+    - greatinsurancejobs.com
+    search_method: public_web_search
+    api_availability: unknown
+    authentication_required: false
+    frequency_hours: 12
+    priority: normal
+    enabled: true
+    last_successful_search: null
+    jobs_discovered: 0
+    unique_qualified_jobs: 0
+    applications: 0
+    interviews: 0
+    application_to_interview_rate: null
+
+  - id: hcca_job_board
+    name: HCCA Job Board
+    category: specialist
+    industries:
+    - healthcare
+    - compliance
+    url: https://go.hcca-info.org/hcca-job-board
+    search_domains:
+    - go.hcca-info.org
+    search_method: public_web_search
+    api_availability: unknown
+    authentication_required: false
+    frequency_hours: 12
+    priority: normal
+    enabled: true
+    last_successful_search: null
+    jobs_discovered: 0
+    unique_qualified_jobs: 0
+    applications: 0
+    interviews: 0
+    application_to_interview_rate: null
+
+  - id: fintech_collective
+    name: FinTech Collective
+    category: specialist
+    industries:
+    - fintech
+    url: https://jobs.fintech.io
+    search_domains:
+    - jobs.fintech.io
+    search_method: public_web_search
+    api_availability: unknown
+    authentication_required: false
+    frequency_hours: 12
+    priority: normal
+    enabled: true
+    last_successful_search: null
+    jobs_discovered: 0
+    unique_qualified_jobs: 0
+    applications: 0
+    interviews: 0
+    application_to_interview_rate: null
+
+  # EMPLOYER
+
+  - id: unitedhealth_group_and_optum
+    name: UnitedHealth Group and Optum
+    category: employer
+    industries:
+    - healthcare
+    url: https://careers.unitedhealthgroup.com
+    search_domains:
+    - careers.unitedhealthgroup.com
+    search_method: public_web_search
+    api_availability: unknown
+    authentication_required: false
+    frequency_hours: 4
+    priority: high
+    enabled: true
+    required_employer: UnitedHealth Group and Optum
+    last_successful_search: null
+    jobs_discovered: 0
+    unique_qualified_jobs: 0
+    applications: 0
+    interviews: 0
+    application_to_interview_rate: null
+
+  - id: centene
+    name: Centene
+    category: employer
+    industries:
+    - healthcare
+    url: https://jobs.centene.com
+    search_domains:
+    - jobs.centene.com
+    search_method: public_web_search
+    api_availability: unknown
+    authentication_required: false
+    frequency_hours: 4
+    priority: high
+    enabled: true
+    required_employer: Centene
+    last_successful_search: null
+    jobs_discovered: 0
+    unique_qualified_jobs: 0
+    applications: 0
+    interviews: 0
+    application_to_interview_rate: null
+
+  - id: molina_healthcare
+    name: Molina Healthcare
+    category: employer
+    industries:
+    - healthcare
+    url: https://careers.molinahealthcare.com
+    search_domains:
+    - careers.molinahealthcare.com
+    search_method: public_web_search
+    api_availability: unknown
+    authentication_required: false
+    frequency_hours: 4
+    priority: high
+    enabled: true
+    required_employer: Molina Healthcare
+    last_successful_search: null
+    jobs_discovered: 0
+    unique_qualified_jobs: 0
+    applications: 0
+    interviews: 0
+    application_to_interview_rate: null
+
+  - id: oscar_health
+    name: Oscar Health
+    category: employer
+    industries:
+    - healthcare
+    url: https://oscarhealth.com/careers
+    search_domains:
+    - oscarhealth.com
+    search_method: public_web_search
+    api_availability: unknown
+    authentication_required: false
+    frequency_hours: 4
+    priority: high
+    enabled: true
+    required_employer: Oscar Health
+    last_successful_search: null
+    jobs_discovered: 0
+    unique_qualified_jobs: 0
+    applications: 0
+    interviews: 0
+    application_to_interview_rate: null
+
+  - id: gainwell_technologies
+    name: Gainwell Technologies
+    category: employer
+    industries:
+    - healthcare
+    url: https://jobs.gainwelltechnologies.com
+    search_domains:
+    - jobs.gainwelltechnologies.com
+    search_method: public_web_search
+    api_availability: unknown
+    authentication_required: false
+    frequency_hours: 4
+    priority: high
+    enabled: true
+    required_employer: Gainwell Technologies
+    last_successful_search: null
+    jobs_discovered: 0
+    unique_qualified_jobs: 0
+    applications: 0
+    interviews: 0
+    application_to_interview_rate: null
+
+  - id: cotiviti
+    name: Cotiviti
+    category: employer
+    industries:
+    - healthcare
+    url: https://careers-cotiviti.icims.com
+    search_domains:
+    - careers-cotiviti.icims.com
+    search_method: public_web_search
+    api_availability: unknown
+    authentication_required: false
+    frequency_hours: 4
+    priority: high
+    enabled: true
+    required_employer: Cotiviti
+    last_successful_search: null
+    jobs_discovered: 0
+    unique_qualified_jobs: 0
+    applications: 0
+    interviews: 0
+    application_to_interview_rate: null
+
+  - id: sofi
+    name: SoFi
+    category: employer
+    industries:
+    - fintech
+    url: https://www.sofi.com/careers/
+    search_domains:
+    - sofi.com
+    search_method: public_web_search
+    api_availability: unknown
+    authentication_required: false
+    frequency_hours: 4
+    priority: high
+    enabled: true
+    required_employer: SoFi
+    last_successful_search: null
+    jobs_discovered: 0
+    unique_qualified_jobs: 0
+    applications: 0
+    interviews: 0
+    application_to_interview_rate: null
+
+  - id: affirm
+    name: Affirm
+    category: employer
+    industries:
+    - fintech
+    url: https://job-boards.greenhouse.io/affirm
+    search_domains:
+    - job-boards.greenhouse.io
+    search_method: public_web_search
+    api_availability: unknown
+    authentication_required: false
+    frequency_hours: 4
+    priority: high
+    enabled: true
+    required_employer: Affirm
+    last_successful_search: null
+    jobs_discovered: 0
+    unique_qualified_jobs: 0
+    applications: 0
+    interviews: 0
+    application_to_interview_rate: null
+
+  - id: gemini
+    name: Gemini
+    category: employer
+    industries:
+    - fintech
+    url: https://job-boards.greenhouse.io/gemini
+    search_domains:
+    - job-boards.greenhouse.io
+    search_method: public_web_search
+    api_availability: unknown
+    authentication_required: false
+    frequency_hours: 12
+    priority: normal
+    enabled: true
+    required_employer: Gemini
+    last_successful_search: null
+    jobs_discovered: 0
+    unique_qualified_jobs: 0
+    applications: 0
+    interviews: 0
+    application_to_interview_rate: null
+
+  - id: green_dot
+    name: Green Dot
+    category: employer
+    industries:
+    - banking
+    - fintech
+    url: https://greendotcorp.wd1.myworkdayjobs.com/GDC
+    search_domains:
+    - greendotcorp.wd1.myworkdayjobs.com
+    search_method: public_web_search
+    api_availability: unknown
+    authentication_required: false
+    frequency_hours: 4
+    priority: high
+    enabled: true
+    required_employer: Green Dot
+    last_successful_search: null
+    jobs_discovered: 0
+    unique_qualified_jobs: 0
+    applications: 0
+    interviews: 0
+    application_to_interview_rate: null

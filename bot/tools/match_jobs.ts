@@ -32,7 +32,7 @@ function selectListings(listings: Listing[], query: string): Listing[] {
 
 export default defineTool({
   description: prompt`
-    Search Jobicy, Remotive, Remote OK, We Work Remotely, Himalayas, and, when its free key is set, USAJobs. Then score them against the saved profile.
+    Search the public job feeds and the source catalog, then score them against the saved profile.
     Open each posting's source page. Return a job only when that page is still active, the posting is under 45 days old when a date is shown, and the fit composite is at least 70.
     Draft materials only for jobs in matches. closest lists strong misses for explanation only.
   `,
@@ -61,7 +61,7 @@ export default defineTool({
     let listings: Listing[];
     let feedNotes: string[] = [];
     try {
-      const feed = await fetchListings(query);
+      const feed = await fetchListings(query, { location: profile.location });
       listings = feed.listings;
       feedNotes = feed.errors;
     } catch (error) {

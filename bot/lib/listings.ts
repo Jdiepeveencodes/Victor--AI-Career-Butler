@@ -1,3 +1,5 @@
+import { catalogListings } from "./discover.js";
+
 export type Listing = {
   id: string;
   title: string;
@@ -124,7 +126,7 @@ export function isUsListing(location: string): boolean {
   return true;
 }
 
-export async function fetchListings(query: string): Promise<{ listings: Listing[]; errors: string[] }> {
+export async function fetchListings(query: string, options?: { location?: string }): Promise<{ listings: Listing[]; errors: string[] }> {
   const settled = await Promise.allSettled([
     jobicyListings(query),
     remotiveListings(query),
@@ -139,7 +141,14 @@ export async function fetchListings(query: string): Promise<{ listings: Listing[
     if (result.status === "fulfilled") merged.push(...result.value);
     else errors.push(result.reason instanceof Error ? result.reason.message : "A job board request failed.");
   }
-  if (merged.length === 0 && errors.length === settled.length) {
+  try {
+    const catalog = await catalogListings(query, options?.location ?? "");
+    merged.push(...catalog.listings);
+    errors.push(...catalog.errors);
+  } catch (error) {
+    errors.push(error instanceof Error ? error.message : "A catalog source failed.");
+  }
+  if (merged.length === 0 && errors.length > 0 && settled.every((result) => result.status === "rejected")) {
     throw new Error(errors[0] ?? "Every job board request failed.");
   }
   const listings = dedupe(merged.filter((listing) => (listing.usFeed === true || isUsListing(listing.location)) && matchesQuery(listing, query)))

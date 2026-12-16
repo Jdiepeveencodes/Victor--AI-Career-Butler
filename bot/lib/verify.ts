@@ -1,7 +1,27 @@
 import { plainText, type Listing } from "./listings.js";
 
 const RECENT_MS = 45 * 24 * 60 * 60 * 1000;
-const AGGREGATORS = ["jobicy.com", "remotive.com", "remoteok.com", "weworkremotely.com", "himalayas.app"];
+const AGGREGATORS = [
+  "jobicy.com",
+  "remotive.com",
+  "remoteok.com",
+  "weworkremotely.com",
+  "himalayas.app",
+  "workingnomads.com",
+  "remote.co",
+  "jobgether.com",
+  "hiring.cafe",
+  "builtin.com",
+  "wellfound.com",
+  "welcometothejungle.com",
+  "linkedin.com",
+  "indeed.com",
+  "glassdoor.com",
+  "ziprecruiter.com",
+  "monster.com",
+  "simplyhired.com",
+  "governmentjobs.com",
+];
 const ATS_HOST = /(?:^|\.)(?:greenhouse\.io|lever\.co|ashbyhq\.com|workable\.com|myworkdayjobs\.com|smartrecruiters\.com|icims\.com|jobvite\.com|breezy\.hr|bamboohr\.com|recruitee\.com|comeet\.com|pinpointhq\.com|applytojob\.com)$/i;
 const CLOSED = /no longer accepting applications|we are no longer accepting|this (?:job|position|role|posting) (?:has expired|is no longer available|has been filled|is closed)|position (?:has been|was) filled|the job has been filled|posting (?:has )?expired|this career opportunity is no longer|job you are looking for is no longer/i;
 const blockedHosts = new Set<string>();
