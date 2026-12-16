@@ -142,16 +142,18 @@
   root.id = "victor-resume";
   const style = document.createElement("style");
   style.textContent = `
-    #victor-resume { position: fixed; z-index: 40; top: 12px; left: 16px; display: flex; align-items: center; gap: 8px; max-width: min(560px, calc(100vw - 32px)); font: 13px/1.3 ui-sans-serif, system-ui, sans-serif; color: #ececec; }
-    #victor-resume button { border: 1px solid #3a3a3a; background: #2a2a2a; color: inherit; border-radius: 999px; padding: 7px 12px; cursor: pointer; }
+    #victor-resume { position: relative; display: flex; align-items: center; flex: none; font: 13px/1.2 ui-sans-serif, system-ui, sans-serif; color: #ececec; }
+    #victor-resume button { border: 1px solid #3a3a3a; background: #2a2a2a; color: inherit; border-radius: 999px; padding: 5px 10px; cursor: pointer; }
     #victor-resume button:hover { border-color: #6a6a6a; }
     #victor-resume button:disabled { opacity: 0.6; cursor: progress; }
-    #victor-resume [data-note] { color: #bdbdbd; }
+    #victor-resume [data-note] { position: absolute; right: 0; bottom: calc(100% + 8px); width: 220px; padding: 6px 8px; border: 1px solid #3a3a3a; border-radius: 8px; background: #1c1c1c; color: #bdbdbd; white-space: normal; }
+    #victor-resume [data-note]:empty { display: none; }
     #victor-resume [data-note][data-bad="1"] { color: #ffb4b4; }
   `;
   const button = document.createElement("button");
   button.type = "button";
-  button.textContent = "Upload resume";
+  button.textContent = "Upload";
+  button.setAttribute("aria-label", "Upload resume");
   const note = document.createElement("span");
   note.dataset.note = "";
   const input = document.createElement("input");
@@ -213,8 +215,19 @@
     reader.readAsDataURL(file);
   });
 
+  function place() {
+    const toolbar = document.querySelector(".pg-prompt-toolbar");
+    if (!toolbar) return;
+    const send = toolbar.querySelector("button");
+    if (root.parentElement === toolbar && (!send || root.nextElementSibling === send)) return;
+    if (send) toolbar.insertBefore(root, send);
+    else toolbar.appendChild(root);
+  }
+
   function mountResume() {
-    document.body.appendChild(root);
+    place();
+    const observer = new MutationObserver(place);
+    observer.observe(document.body, { childList: true, subtree: true });
   }
   if (document.body) mountResume();
   else document.addEventListener("DOMContentLoaded", mountResume);
