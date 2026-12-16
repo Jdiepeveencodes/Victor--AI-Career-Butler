@@ -5,12 +5,13 @@
   "description": "Victor screens interests, scores job fit, and prepares applications for approval.",
   "scripts": {
     "check": "tsc --noEmit",
-    "test": "node node_modules/tsx/dist/cli.mjs --test bot/lib/records.test.ts bot/lib/screen.test.ts",
+    "test": "node node_modules/tsx/dist/cli.mjs --test bot/lib/*.test.ts",
     "postinstall": "node scripts/patch-playground-signin.mjs",
     "dev": "agent-sdk dev"
   },
   "dependencies": {
     "@grok/agent-sdk": "^0.7.6",
+    "unpdf": "^3.1.0",
     "zod": "^4.6.5"
   },
   "devDependencies": {

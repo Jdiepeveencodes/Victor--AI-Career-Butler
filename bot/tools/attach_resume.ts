@@ -1,7 +1,7 @@
 import { prompt } from "@grok/agent-sdk";
 import { defineTool } from "@grok/agent-sdk/tools";
 import * as z from "zod/v4";
-import { erasePlaintextCopies, loadProfile, saveProfile, SIGN_IN_REASON, signedInUser } from "../lib/records.js";
+import { clearPendingResume, erasePlaintextCopies, loadProfile, saveProfile, SIGN_IN_REASON, signedInUser } from "../lib/records.js";
 
 export default defineTool({
   description: prompt`
@@ -20,6 +20,7 @@ export default defineTool({
       throw new Error("Finish the interview before attaching a resume.");
     }
     await saveProfile(ctx.host.kv, userId, { ...profile, resumeText });
+    await clearPendingResume(ctx.host.kv, userId);
     await erasePlaintextCopies(ctx.host.files);
     return { saved: true, headline: profile.headline, resumeCharacters: resumeText.length };
   },

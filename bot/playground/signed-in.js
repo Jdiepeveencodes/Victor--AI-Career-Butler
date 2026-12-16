@@ -130,3 +130,92 @@
   if (document.body) mount();
   else document.addEventListener("DOMContentLoaded", mount);
 })();
+
+(() => {
+  function resumeBase() {
+    const parts = location.pathname.split("/").filter(Boolean);
+    if (parts[0] === "playground") return "/v1/channels/resume";
+    return `/${parts[0]}/v1/channels/resume`;
+  }
+
+  const root = document.createElement("div");
+  root.id = "victor-resume";
+  const style = document.createElement("style");
+  style.textContent = `
+    #victor-resume { position: fixed; z-index: 40; top: 12px; left: 16px; display: flex; align-items: center; gap: 8px; max-width: min(560px, calc(100vw - 32px)); font: 13px/1.3 ui-sans-serif, system-ui, sans-serif; color: #ececec; }
+    #victor-resume button { border: 1px solid #3a3a3a; background: #2a2a2a; color: inherit; border-radius: 999px; padding: 7px 12px; cursor: pointer; }
+    #victor-resume button:hover { border-color: #6a6a6a; }
+    #victor-resume button:disabled { opacity: 0.6; cursor: progress; }
+    #victor-resume [data-note] { color: #bdbdbd; }
+    #victor-resume [data-note][data-bad="1"] { color: #ffb4b4; }
+  `;
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = "Upload resume";
+  const note = document.createElement("span");
+  note.dataset.note = "";
+  const input = document.createElement("input");
+  input.type = "file";
+  input.accept = ".pdf,.docx,.txt,.md,.rtf,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain";
+  input.hidden = true;
+  root.append(style, button, note, input);
+
+  function setNote(message, bad) {
+    note.textContent = message;
+    note.dataset.bad = bad ? "1" : "0";
+  }
+
+  button.addEventListener("click", () => input.click());
+  input.addEventListener("change", () => {
+    const file = input.files && input.files[0];
+    input.value = "";
+    if (!file) return;
+    if (file.size > 4_000_000) {
+      setNote("That file is larger than 4 MB.", true);
+      return;
+    }
+    button.disabled = true;
+    setNote("Reading " + file.name, false);
+    const reader = new FileReader();
+    reader.onerror = () => {
+      button.disabled = false;
+      setNote("Could not read that file.", true);
+    };
+    reader.onload = async () => {
+      try {
+        const result = String(reader.result || "");
+        const comma = result.indexOf(",");
+        const data = comma >= 0 ? result.slice(comma + 1) : result;
+        const response = await fetch(resumeBase() + "/upload", {
+          method: "POST",
+          credentials: "include",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ filename: file.name, data: data }),
+        });
+        const body = await response.json().catch(() => null);
+        if (!response.ok) {
+          setNote(body && body.error ? body.error : "Victor could not store that resume.", true);
+          return;
+        }
+        if (body && body.waitingForInterview) {
+          setNote("Resume stored. Send a message and Victor will save the interview with it.", false);
+        } else if (body && body.trimmed) {
+          setNote("Resume saved. Victor kept the first part of a long file.", false);
+        } else {
+          setNote("Resume saved.", false);
+        }
+      } catch {
+        setNote("Victor could not store that resume.", true);
+      } finally {
+        button.disabled = false;
+      }
+    };
+    reader.readAsDataURL(file);
+  });
+
+  function mountResume() {
+    document.body.appendChild(root);
+  }
+  if (document.body) mountResume();
+  else document.addEventListener("DOMContentLoaded", mountResume);
+})();
