@@ -1,6 +1,6 @@
 import { prompt, type JsonValue } from "@grok/agent-sdk";
 import { defineTool } from "@grok/agent-sdk/tools";
-import { runAmlScan } from "../lib/aml/scan.js";
+import { runProfileScan } from "../lib/scan.js";
 import { notionDatabaseFromEnv, notionToken, openBoard, upsertTrackedJob } from "../lib/notion.js";
 import {
   erasePlaintextCopies,
@@ -18,7 +18,7 @@ import { registeredIds } from "../lib/users.js";
 
 export default defineTool({
   description: prompt`
-    Poll the employer watchlist and the configured public feeds, open each employer page, and apply the AML hard filters.
+    Search the signed-in person's saved titles on the public feeds, score each posting against their questionnaire, and open the employer page.
     Return at most three new recommendations. A scheduled run stays read-only.
     Matching jobs stay Matching. Applied and Passed decisions are left in place.
     A signed-in person refreshes only their own board.
@@ -66,10 +66,13 @@ async function refreshUser(ctx: Host, userId: string) {
     return { user: userId, ready: false, reason: "The resume is still missing." };
   }
   const decisions = await loadDecisions(ctx.host.kv, userId);
-  const reportedKey = `user:${userId}:amlReported`;
+  const reportedKey = `user:${userId}:reportedJobs`;
   const storedReported = await ctx.host.kv.get(reportedKey);
   const reportedIds = Array.isArray(storedReported) ? storedReported.filter((id): id is string => typeof id === "string") : [];
-  const scan = await runAmlScan({ reportedIds });
+  const alreadyDecided = Object.values(decisions)
+    .filter((job) => job.status === "Applied" || job.status === "Passed")
+    .map((job) => job.id);
+  const scan = await runProfileScan({ profile, plan, reportedIds: [...reportedIds, ...alreadyDecided] });
   if (scan.notify) {
     await ctx.host.kv.put(reportedKey, [...reportedIds, ...scan.recommendations.map((job) => job.id)]);
   }
@@ -78,13 +81,13 @@ async function refreshUser(ctx: Host, userId: string) {
     title: job.title,
     company: job.employer,
     url: job.applicationUrl,
-    field: job.pathway,
-    searchTitle: job.title,
+    field: job.field,
+    searchTitle: job.searchTitle,
     status: decisions[job.id]?.status ?? "Matching",
-    composite: job.qualificationScore,
-    interviewProbability: job.interviewScore / 100,
+    composite: job.composite,
+    interviewProbability: job.interviewProbability,
     salary: job.salary,
-    location: job.arrangement,
+    location: job.location,
     updatedAt: new Date().toISOString(),
   }));
   const nextDecisions = { ...decisions };
