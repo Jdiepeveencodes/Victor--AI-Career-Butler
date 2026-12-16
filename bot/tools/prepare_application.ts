@@ -1,6 +1,7 @@
 import { prompt } from "@grok/agent-sdk";
 import { defineTool } from "@grok/agent-sdk/tools";
 import * as z from "zod/v4";
+import { handoffSignIn } from "../lib/browser.js";
 import { factsFromResume, openApplication } from "../lib/form.js";
 import { loadApplication, loadProfile, SIGN_IN_REASON, signedInUser } from "../lib/records.js";
 
@@ -8,7 +9,8 @@ export default defineTool({
   description: prompt`
     Open the official application for a queued job and fill the routine fields the resume already answers.
     Call this in the same turn as approve_application, after the Word links are ready.
-    Do not submit the application. A login, a CAPTCHA, or an essay question stops for the person.
+    Do not submit the application. When browserUrl is present, the person finishes account sign-in in that browser and replies continue.
+    Do not ask for a password.
     A scheduled scan must not call this tool.
   `,
   effect: "read",
@@ -23,16 +25,19 @@ export default defineTool({
     if (record === undefined) throw new Error("No queued application exists for that job.");
     const profile = await loadProfile(ctx.host.kv, userId);
     const facts = factsFromResume(record.tailoredResume, profile?.location ?? "");
-    const prepared = await openApplication(record.url, facts);
+    const prepared = await handoffSignIn(await openApplication(record.url, facts), facts);
     return {
-      ready: prepared.blocked === null && !prepared.needsLogin,
+      ready: prepared.blocked === null && !prepared.needsLogin && !prepared.needsSignIn,
       jobId,
       title: record.title,
       company: record.company,
       applicationUrl: prepared.applicationUrl,
-      needsLogin: prepared.needsLogin,
+      needsLogin: prepared.needsLogin || prepared.needsSignIn,
       blocked: prepared.blocked,
+      browserUrl: prepared.browserUrl,
+      pageUrl: prepared.pageUrl,
       answers: prepared.answers,
+      filled: prepared.filled ?? [],
       unanswered: prepared.unanswered,
       submitted: false,
     };
