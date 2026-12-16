@@ -18,7 +18,7 @@ Identify the person, employer, title, requisition, official application page, st
 | Intake | Run the 25-question interview in `bot/instructions.md`, one question at a time. Call `save_profile` only after the last answer. Attach the resume with `attach_resume`. Do not search before both are saved. |
 | Targets | After the profile and resume are saved, choose three realistic fields and call `save_search_targets`. Direct pivots come before short-ramp pivots. |
 | Discovery | The scheduled scan and `refresh_job_board` follow `search-rules.md`. They may verify public postings. They do not ask questions, open a form, accept terms, or submit. If nothing new passes, the reply is exactly `No new recommendations.` |
-| Materials | On `APPROVE [employer and title]`, draft the tailored resume and, when the posting asks for one, the cover letter. Call `queue_application`. The packet stays pending until they confirm. |
+| Materials | On `APPROVE [employer and title]`, draft the tailored resume and, when the posting asks for one, the cover letter. Call `queue_application`, then `approve_application`. That reply is the approval. Do not ask them to confirm again. |
 | Preparation | After they authorize preparation for that role, open the official application, attach the approved files, and complete fields from `form-rules.md`. |
 | Exceptions | Use `form-rules.md`. Continue fields that do not depend on an open question. Stop when an unresolved answer or a non-routine approval blocks the next page. |
 | Final review | Keep the live review page visible. Summarize attachments, material answers, and recorded acceptances. Leave the street out of the summary. Wait for explicit approval to submit this application. |
@@ -36,7 +36,7 @@ Draft from the attached resume and the confirmed profile only.
 - Use the posting's words only for a skill family the resume or the interview already shows. The families are the ones in `bot/lib/fit.ts`.
 - Do not add an employer, title, date, degree, license, or metric that the source resume does not contain.
 - Write a cover letter only when the posting or the queue record says one is needed. Keep it to one page, with one proof point for each required theme.
-- Show the drafts and wait for approval before preparation.
+- Show the drafts in the same turn as the APPROVE reply. Opening the employer form still waits for a separate request to prepare that application.
 
 ## Resume an interrupted application
 
