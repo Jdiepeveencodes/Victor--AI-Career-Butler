@@ -2,6 +2,7 @@ import { prompt } from "@grok/agent-sdk";
 import { defineTool } from "@grok/agent-sdk/tools";
 import * as z from "zod/v4";
 import { COMPOSITE_THRESHOLD, scoreListing, significantTokens } from "../lib/fit.js";
+import { profileGates } from "../lib/screen.js";
 import { fetchListings, type Listing } from "../lib/listings.js";
 import { keepLive } from "../lib/verify.js";
 import { loadProfile, saveMatches, SIGN_IN_REASON, signedInUser } from "../lib/records.js";
@@ -69,7 +70,11 @@ export default defineTool({
     }
     const ranked = selectListings(listings, query);
     const selected = ranked.length > 0 ? ranked : listings.slice(0, 30);
-    const scored = selected.map((listing) => scoreListing(profile, listing));
+    const scored = selected.map((listing) => {
+      const job = scoreListing(profile, listing);
+      const extra = profileGates(profile, listing);
+      return { ...job, gates: [...job.gates, ...extra], passed: job.passed && extra.length === 0 };
+    });
     const passed = scored
       .filter((job) => job.passed)
       .sort((left, right) => right.breakdown.composite - left.breakdown.composite);
