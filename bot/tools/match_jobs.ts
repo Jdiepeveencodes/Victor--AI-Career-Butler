@@ -117,7 +117,7 @@ export default defineTool({
         ? { heldBack: "Some jobs cleared the fit bar, then the source page was closed, stale, or could not be opened." }
         : {}),
       rubric:
-        "Composite weights transferable-skill coverage 35%, cross-functional overlap 10%, seniority 15%, recency 10%, domain 10%, and interest congruence 20%. Coverage compares skill families in the resume and interview with the posting, not identical wording. A posting is held back when that coverage is under 25% or the composite is under 70. interviewProbability is a logistic transform centered at 0.50 when the composite is 70.",
+        "Composite weights transferable-skill coverage 35%, cross-functional overlap 10%, seniority 15%, recency 10%, domain 10%, and interest congruence 20%. Coverage compares skill families in the resume and interview with the posting, not identical wording. A posting is held back when that coverage is under 25%, the composite is under 70, the title level is more than a year above the paid years, or the posted starting pay is above the ceiling for those years. interviewProbability is a logistic transform centered at 0.50 when the composite is 70.",
       hollandCode: profile.code,
       ...(matches.length > 0 ? { resumeText: profile.resumeText } : {}),
       matches: matches.map(presentMatch),
