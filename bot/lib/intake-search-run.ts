@@ -6,7 +6,7 @@
 import { writeFileSync } from "node:fs";
 import { considerListings, intakeProfiles, rankCandidates } from "./intake-search.js";
 import { fetchListings, type Listing } from "./listings.js";
-import { keepLive } from "./verify.js";
+import { openSourcePage } from "./verify.js";
 import type { ScoredJob } from "./store.js";
 
 type Row = {
@@ -32,24 +32,27 @@ async function boardFor(queries: string[], location: string): Promise<{ listings
   return { listings, errors: [...new Set(errors)] };
 }
 
+function realisticHire(job: ScoredJob): boolean {
+  return !job.gates.some((gate) => /year role|posted pay starts/i.test(gate));
+}
+
 async function topThree(ranked: ScoredJob[], listings: Listing[]): Promise<Row[]> {
   const byId = new Map(listings.map((listing) => [listing.id, listing]));
-  const passed = ranked.filter((job) => job.passed);
-  const live = await keepLive(
-    passed.flatMap((job) => {
-      const listing = byId.get(job.id);
-      return listing === undefined ? [] : [{ listing, job }];
-    }),
-    3,
-  );
-  const offeredIds = new Set(live.map((job) => job.id));
-  const rows: Row[] = live.map((job) => ({ job, offered: true }));
-  for (const job of ranked) {
-    if (rows.length >= 3) break;
-    if (offeredIds.has(job.id)) continue;
-    rows.push({ job, offered: false });
+  const rows: Row[] = [];
+  const seen = new Set<string>();
+  let fetches = 0;
+  for (const job of ranked.filter(realisticHire)) {
+    if (rows.length >= 3 || fetches >= 12) break;
+    if (seen.has(job.id)) continue;
+    seen.add(job.id);
+    const listing = byId.get(job.id);
+    if (listing === undefined) continue;
+    fetches += 1;
+    const check = await openSourcePage(listing);
+    if (!check.active || !check.recent) continue;
+    rows.push({ job: { ...job, url: check.listing.url }, offered: job.passed });
   }
-  return rows.slice(0, 3);
+  return rows;
 }
 
 function lineFor(index: number, row: Row): string[] {
@@ -75,8 +78,9 @@ async function main(): Promise<void> {
     "Victor intake search simulation",
     `Run: ${stamp} (America/Los_Angeles)`,
     "Each person is scored with scoreListing and profileGates, the same path as match_jobs.",
-    "Search phrases are words from that person's interview. A posting is offered only when it clears the fit bar and its source page is still open and under 45 days old.",
-    "When fewer than three postings clear that bar, the next highest scores are listed as held back so the top of the board is still visible.",
+    "Search phrases are words from that person's interview. A posting is offered only when it clears the fit bar, the title level and starting pay fit the paid years, and its source page is still open and under 45 days old.",
+    "Titles such as senior, manager, and director, and starting pay above the ceiling for those years, are left off the list.",
+    "When fewer than three realistic postings clear the bar, the next realistic scores are listed as held back.",
     "Recreate with: node node_modules/tsx/dist/cli.mjs bot/lib/intake-search-run.ts",
     "Copy this file before a later run if you want to compare two periods. The unit tests do not require these live postings to stay the same.",
     "",

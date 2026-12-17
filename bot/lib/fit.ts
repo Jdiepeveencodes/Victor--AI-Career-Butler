@@ -1,5 +1,6 @@
 import type { Listing } from "./listings.js";
 import { interestFit } from "./riasec.js";
+import { experienceMismatch, titleYears } from "./screen.js";
 import type { Profile, ScoreBreakdown, ScoredJob } from "./store.js";
 
 export const COMPOSITE_THRESHOLD = 70;
@@ -168,10 +169,17 @@ function evidenceText(profile: Profile): string {
   return [profile.resumeText, ...answers].join("\n");
 }
 
-function seniorityScore(years: number, description: string): number {
+function seniorityScore(years: number, title: string, description: string): number {
+  const scores: number[] = [];
   const found = [...description.matchAll(/(\d{1,2})\+?\s+years/gi)].map((match) => Number(match[1]));
-  if (found.length === 0) return 0.75;
-  const required = Math.max(...found);
+  if (found.length > 0) scores.push(yearsBand(years, Math.max(...found)));
+  const expected = titleYears(title);
+  if (expected !== undefined) scores.push(years >= expected ? 1 : years >= expected - 1 ? 0.55 : 0.15);
+  if (scores.length === 0) return 0.75;
+  return Math.min(...scores);
+}
+
+function yearsBand(years: number, required: number): number {
   if (years >= required && years <= required + 4) return 1;
   if (years > required + 6) return 0.6;
   if (years > required + 4) return 0.8;
@@ -222,11 +230,11 @@ export function scoreListing(profile: Profile, listing: Listing): ScoredJob {
       : [...postingFamilies].filter((family) => person.has(family)).length / postingFamilies.size;
   const requiredCoverage = judged.length === 0 ? familyCoverage : coveredCount / judged.length;
   const preferredCoverage = familyCoverage;
-  const seniority = seniorityScore(profile.yearsExperience, listing.description);
+  const seniority = seniorityScore(profile.yearsExperience, listing.title, listing.description);
   const recency = recencyScore(profile.resumeText);
   const domain = domainScore(profile, listing);
   const interest = interestFit(profile.letters, `${listing.title} ${listing.category} ${listing.tags.join(" ")}`);
-  const composite = Math.round(
+  const weighted = Math.round(
     100 *
       (requiredCoverage * 0.35 +
         preferredCoverage * 0.1 +
@@ -235,6 +243,7 @@ export function scoreListing(profile: Profile, listing: Listing): ScoredJob {
         domain * 0.1 +
         interest * 0.2),
   );
+  const composite = experienceMismatch(profile, listing).length > 0 ? Math.min(weighted, 55) : weighted;
   const breakdown: ScoreBreakdown = {
     requiredCoverage: round3(requiredCoverage),
     preferredCoverage: round3(preferredCoverage),

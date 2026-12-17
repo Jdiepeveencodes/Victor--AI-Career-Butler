@@ -74,6 +74,46 @@ test("a required bachelor's degree is rejected when the resume does not show one
   assert.equal(allowed.some((gate) => /bachelor/i.test(gate)), false);
 });
 
+test("zero paid years cannot take a senior title or a starting salary above $90,000", () => {
+  const none = profile({ yearsExperience: 0, incomeFloor: "$33,000" });
+  const senior = profileGates(none, listing({ title: "Senior Software Engineer", salary: "140611-165425 USD yearly", description: "Build software." }));
+  assert.match(senior.join(" "), /6-year role/);
+  assert.match(senior.join(" "), /\$140,611/);
+  const manager = profileGates(none, listing({ title: "Manager, Customer Success", salary: "93600-158400 USD yearly", description: "Talk with customers." }));
+  assert.match(manager.join(" "), /5-year role/);
+  assert.match(manager.join(" "), /\$93,600/);
+  const desk = profileGates(
+    none,
+    listing({ title: "Customer service representative", salary: "$34,000-$38,000", description: "Help people at a clinic desk." }),
+  );
+  assert.equal(desk.some((gate) => /year role|posted pay starts/i.test(gate)), false);
+});
+
+test("a senior title stays open once the paid years reach that level", () => {
+  const accountant = profileGates(
+    profile({ yearsExperience: 8, incomeFloor: "$70,000" }),
+    listing({ title: "Senior Accountant", salary: "90000-110000 USD yearly", description: "Close the books." }),
+  );
+  assert.equal(accountant.some((gate) => /year role|posted pay starts/i.test(gate)), false);
+  const director = profileGates(
+    profile({ yearsExperience: 22, incomeFloor: "$90,000" }),
+    listing({ title: "Director, Enterprise Sales", salary: "370000-440000 USD yearly", description: "Own the account." }),
+  );
+  assert.equal(director.some((gate) => /year role|posted pay starts/i.test(gate)), false);
+});
+
+test("company history is not treated as a year requirement", () => {
+  const history = profileGates(
+    profile({ yearsExperience: 0 }),
+    listing({
+      title: "Customer Support Representative",
+      description:
+        "InfoCision has been leading contact centers for 40 years. Experience is welcomed, but not required. The programs are backed by an organization with more than 20 years of experience.",
+    }),
+  );
+  assert.equal(history.some((gate) => /years and the profile/i.test(gate)), false);
+});
+
 test("a year minimum above the profile is a gate, and equivalent experience is not", () => {
   const hard = profileGates(profile({ yearsExperience: 2 }), listing({ description: "8+ years required. Remote." }));
   assert.match(hard.join(" "), /8 years/);

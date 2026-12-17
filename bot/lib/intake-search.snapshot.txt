@@ -1,8 +1,9 @@
 Victor intake search simulation
-Run: Thursday, December 17, 2026 at 7:44 AM (America/Los_Angeles)
+Run: Thursday, December 17, 2026 at 8:12 AM (America/Los_Angeles)
 Each person is scored with scoreListing and profileGates, the same path as match_jobs.
-Search phrases are words from that person's interview. A posting is offered only when it clears the fit bar and its source page is still open and under 45 days old.
-When fewer than three postings clear that bar, the next highest scores are listed as held back so the top of the board is still visible.
+Search phrases are words from that person's interview. A posting is offered only when it clears the fit bar, the title level and starting pay fit the paid years, and its source page is still open and under 45 days old.
+Titles such as senior, manager, and director, and starting pay above the ceiling for those years, are left off the list.
+When fewer than three realistic postings clear the bar, the next realistic scores are listed as held back.
 Recreate with: node node_modules/tsx/dist/cli.mjs bot/lib/intake-search-run.ts
 Copy this file before a later run if you want to compare two periods. The unit tests do not require these live postings to stay the same.
 
@@ -10,23 +11,23 @@ Copy this file before a later run if you want to compare two periods. The unit t
 Maya Chen (maya-chen)
 Customer service | CSI | 0 paid years | onsite | Sequim, Washington
 Queries: customer service; clinic desk
-Considered: 35. Offered in this top three: 3.
-Feed notes: Ashby could not be read (404). Indeed could not be read (403). Jobgether could not be read (403). LinkedIn Jobs could not be read (429).
-1. Customer Success Engineer — GitLab
-   Victor would offer this. Composite 85. Interview probability 0.78.
-   USA | 93600-158400 USD yearly | Jobicy | 2026-12-13T03:32:18+00:00
-   https://jobicy.com/jobs/161671-customer-success-engineer
-   Cleared the fit bar.
-2. Customer Success LATAM — GitLab
-   Victor would offer this. Composite 85. Interview probability 0.78.
-   Brazil,  Mexico,  USA | 93600-158400 USD yearly | Jobicy | 2026-12-13T03:31:57+00:00
-   https://jobicy.com/jobs/161674-customer-success-latam
-   Cleared the fit bar.
-3. Manager, Customer Success - UpMarket — 6sense
-   Victor would offer this. Composite 85. Interview probability 0.78.
-   USA | Pay not listed | Jobicy | 2026-12-13T03:30:50+00:00
-   https://jobicy.com/jobs/161573-manager-customer-success-upmarket-2
-   Cleared the fit bar.
+Considered: 35. Offered in this top three: 0.
+Feed notes: Ashby could not be read (404). Indeed could not be read (403). Jobgether could not be read (403). LinkedIn Jobs is behind a login. Victor did not bypass it.
+1. Customer Care Tax Expert — Toast
+   Held back. Composite 74. Interview probability 0.58.
+   USA | 25-31 USD hourly | Jobicy | 2026-12-17T11:49:05+00:00
+   https://jobicy.com/jobs/169629-customer-care-tax-expert-2
+   The posting requires a clearance the resume does not show.
+2. Customer Service Representative — ShyftOff
+   Held back. Composite 69. Interview probability 0.48.
+   USA | $14 - $20/hour | Remotive | 2026-12-11T00:45:48
+   https://remotive.com/remote-jobs/customer-service/customer-service-representative-2091171
+   Composite 69 is below 70.
+3. Customer Support Specialist — Mercury
+   Held back. Composite 67. Interview probability 0.44.
+   USA | 43300-58400 USD yearly | Jobicy | 2026-12-17T10:16:29+00:00
+   https://jobicy.com/jobs/169537-customer-support-specialist-8
+   Composite 67 is below 70. The posting requires about 2 years and the profile has 0.
 
 ========================================================================
 Andre Williams (andre-williams)
@@ -39,58 +40,38 @@ Feed notes: Glassdoor could not be read (403). HiringCafe could not be read (403
    USA only | Pay not listed | Working Nomads | 2026-11-19T07:13:33-05:00
    https://www.telusinternational.ai/cmp/contributor/jobs/available/129658?utm_source=Working+Nomads&utm_medium=Ads&utm_campaign=SHTAxl_AMERICAS_Paid+Site_Working+Nomads_Ads_129658
    Cleared the fit bar.
-2. Personalized Internet Assessor - Spanish Speaker in US — TELUS Digital
-   Held back. Composite 68. Interview probability 0.46.
-   USA | Pay not listed | Working Nomads | 2026-12-10T05:20:52-05:00
-   https://www.workingnomads.com/job/go/2086785/
-   Composite 68 is below 70.
-3. Quality Assurance Rater - French speakers in France — TELUS Digital
+2. Quality Assurance Rater - French speakers in France — TELUS Digital
    Held back. Composite 56. Interview probability 0.24.
    Global | Pay not listed | Working Nomads | 2026-11-19T03:03:35-05:00
-   https://www.workingnomads.com/job/go/2033903/
+   https://www.workingnomads.com/job/confirm-location/quality-assurance-rater-french-speakers-in-france-telus-digital-2033903/
+   Composite 56 is below 70.
+3. Quality Assurance Rater - German speakers in Germany — TELUS Digital
+   Held back. Composite 56. Interview probability 0.24.
+   Global | Pay not listed | Working Nomads | 2026-11-19T03:04:37-05:00
+   https://www.workingnomads.com/job/confirm-location/quality-assurance-rater-german-speakers-in-germany-telus-digital-2033922/
    Composite 56 is below 70.
 
 ========================================================================
 Priya Shah (priya-shah)
 Software | ICA | 0 paid years | remote | Portland, Oregon
 Queries: junior software; software
-Considered: 30. Offered in this top three: 3.
+Considered: 30. Offered in this top three: 0.
 Feed notes: Monster could not be read (403). SimplyHired could not be read (403).
-1. Senior Engineer, Scientific Software and Developer Platform, Modeling and Simulation — Kairos Power
-   Victor would offer this. Composite 83. Interview probability 0.75.
-   USA | 140611-165425 USD yearly | Jobicy | 2026-12-16T06:41:45+00:00
-   https://jobicy.com/jobs/169281-senior-engineer-scientific-software-and-developer-platform-modeling-and-simulation
-   Cleared the fit bar.
-2. Senior Engineering Manager (Patient New Verticals) — Headway.co
-   Victor would offer this. Composite 82. Interview probability 0.73.
-   USA | 265200-315000 USD yearly | Jobicy | 2026-12-16T10:40:38+00:00
-   https://jobicy.com/jobs/169438-senior-engineering-manager-patient-new-verticals
-   Cleared the fit bar.
-3. Sr. Systems Engineer (Flight Planning and Displays Systems) — Reliable Robotics Corporation
-   Victor would offer this. Composite 82. Interview probability 0.73.
-   USA | 190000-300000 USD yearly | Jobicy | 2026-12-16T09:51:20+00:00
-   https://jobicy.com/jobs/169364-sr-systems-engineer-flight-planning-and-displays-systems
-   Cleared the fit bar.
+1. NetSuite Developer — Cologix, Inc.
+   Held back. Composite 73. Interview probability 0.56.
+   USA | 90000-115000 USD yearly | Jobicy | 2026-12-17T02:42:45+00:00
+   https://jobicy.com/jobs/162552-netsuite-developer
+   The posting requires about 4 years and the profile has 0.
 
 ========================================================================
 Luis Ortega (luis-ortega)
 Software | ICA | 3 paid years | hybrid | Seattle, Washington
 Queries: software engineer
-Considered: 30. Offered in this top three: 3.
+Considered: 30. Offered in this top three: 1.
 1. Software Engineer, Mission Systems — Reliable Robotics Corporation
    Victor would offer this. Composite 91. Interview probability 0.85.
    USA | 160000-200000 USD yearly | Jobicy | 2026-12-16T09:48:53+00:00
    https://jobicy.com/jobs/169341-software-engineer-mission-systems
-   Cleared the fit bar.
-2. Senior Software Engineer — RStudio
-   Victor would offer this. Composite 89. Interview probability 0.83.
-   USA | 141800-187110 USD yearly | Jobicy | 2026-12-15T03:22:50+00:00
-   https://jobicy.com/jobs/155311-senior-software-engineer-14
-   Cleared the fit bar.
-3. Sr. Systems Engineer — Reliable Robotics Corporation
-   Victor would offer this. Composite 88. Interview probability 0.82.
-   USA | 190000-300000 USD yearly | Jobicy | 2026-12-16T09:50:33+00:00
-   https://jobicy.com/jobs/169360-sr-systems-engineer
    Cleared the fit bar.
 
 ========================================================================
@@ -112,7 +93,7 @@ No postings came back for these queries.
 Naomi Brooks (naomi-brooks)
 Accounting | CIS | 8 paid years | hybrid | Olympia, Washington
 Queries: accountant
-Considered: 4. Offered in this top three: 3.
+Considered: 4. Offered in this top three: 2.
 Feed notes: We Work Remotely responded 403.
 1. Senior Accountant — Supabase
    Victor would offer this. Composite 94. Interview probability 0.88.
@@ -124,11 +105,11 @@ Feed notes: We Work Remotely responded 403.
    USA | 90000-110000 USD yearly | Jobicy | 2026-12-11T03:21:34+00:00
    https://jobicy.com/jobs/160727-senior-accountant-9
    Cleared the fit bar.
-3. Senior Accountant — Armada
-   Victor would offer this. Composite 84. Interview probability 0.76.
-   USA | 100104-125005 USD yearly | Jobicy | 2026-12-15T13:23:33+00:00
-   https://jobicy.com/jobs/169194-senior-accountant-16
-   Cleared the fit bar.
+3. Temporary Senior Accountant — OLLY
+   Held back. Composite 90. Interview probability 0.84.
+   USA | 56-62 USD hourly | Jobicy | 2026-12-17T10:16:23+00:00
+   https://jobicy.com/jobs/169534-temporary-senior-accountant
+   A bachelor's degree is required and the resume does not show one.
 
 ========================================================================
 Marco Diaz (marco-diaz)
@@ -141,19 +122,19 @@ No postings came back for these queries.
 Grace Nguyen (grace-nguyen)
 Education | SIC | 17 paid years | onsite | Port Angeles, Washington
 Queries: science teacher; high school
-Considered: 5. Offered in this top three: 3.
-1. Data Science Manager - GTM — Mercury
+Considered: 5. Offered in this top three: 2.
+1. Looking For Online ESL Teachers - Remote- Joining Rewards of up to USD $100 — Polly English
+   Held back. Composite 87. Interview probability 0.8.
+   North America | Pay not listed | Working Nomads | 2026-12-09T04:00:51-05:00
+   https://teach.pollyenglish.cn/website?ch_i=94f0a475a30e4c6e8d667e5793e09991
+   Posted pay tops out below the $68,000 income floor.
+2. Data Science Manager - GTM — Mercury
    Victor would offer this. Composite 80. Interview probability 0.7.
    Canada,  USA | 200700-250900 USD yearly | Jobicy | 2026-12-17T10:16:40+00:00
    https://jobicy.com/jobs/169541-data-science-manager-gtm
    Cleared the fit bar.
-2. Florida-Licensed Child & Adolescent Therapist (Virtual, School-Based, Part-Time) — Hazel Health
-   Victor would offer this. Composite 75. Interview probability 0.6.
-   USA | 30-80 USD hourly | Jobicy | 2026-12-17T11:46:19+00:00
-   https://jobicy.com/jobs/169614-florida-licensed-child-adolescent-therapist-virtual-school-based-part-time
-   Cleared the fit bar.
 3. Senior Data Analyst, RevOps (GTM) — Keyfactor, Inc.
-   Victor would offer this. Composite 74. Interview probability 0.58.
+   Victor would offer this. Composite 78. Interview probability 0.66.
    USA | Pay not listed | Jobicy | 2026-12-17T11:46:16+00:00
    https://jobicy.com/jobs/169613-senior-data-analyst-revops-gtm
    Cleared the fit bar.
@@ -162,20 +143,20 @@ Considered: 5. Offered in this top three: 3.
 Ruth Callahan (ruth-callahan)
 Agricultural equipment sales | ERC | 22 paid years | hybrid | Yakima, Washington
 Queries: equipment sales; sales
-Considered: 43. Offered in this top three: 3.
-Feed notes: We Work Remotely responded 301.
-1. Mid-Market Regional Sales Director — Keyfactor, Inc.
-   Victor would offer this. Composite 87. Interview probability 0.8.
+Considered: 43. Offered in this top three: 2.
+Feed notes: We Work Remotely responded 403.
+1. Lead Sales Operations Specialist — CDW
+   Held back. Composite 91. Interview probability 0.85.
+   US Only | 0-0 | Remote OK | 2026-12-16T13:40:08+00:00
+   https://remoteok.com/remote-jobs/remote-lead-sales-operations-specialist-cdw-1139058
+   A bachelor's degree is required and the resume does not show one.
+2. Mid-Market Regional Sales Director — Keyfactor, Inc.
+   Victor would offer this. Composite 91. Interview probability 0.85.
    USA | Pay not listed | Jobicy | 2026-12-15T13:23:26+00:00
    https://jobicy.com/jobs/169191-mid-market-regional-sales-director
    Cleared the fit bar.
-2. Sales Executive — Social Influence LLC
-   Victor would offer this. Composite 86. Interview probability 0.79.
-   USA | 80000-100000 USD yearly | Jobicy | 2026-12-17T02:43:44+00:00
-   https://jobicy.com/jobs/162621-sales-executive
-   Cleared the fit bar.
 3. Director, Enterprise Sales, Key Accounts — Ironclad
-   Victor would offer this. Composite 85. Interview probability 0.78.
+   Victor would offer this. Composite 89. Interview probability 0.83.
    USA | 370000-440000 USD yearly | Jobicy | 2026-12-17T04:12:25+00:00
    https://jobicy.com/jobs/169520-director-enterprise-sales-key-accounts
    Cleared the fit bar.

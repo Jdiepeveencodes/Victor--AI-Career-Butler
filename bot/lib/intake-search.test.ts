@@ -58,9 +58,24 @@ test("the shortlist and the fit rank follow the interview", () => {
   ];
   const considered = considerListings(board, "customer service");
   assert.deepEqual(considered.map((item) => item.id), ["desk"]);
+  board.push(
+    listing({
+      id: "senior",
+      title: "Senior Customer Success Manager",
+      description: "Lead a customer team.",
+      salary: "93600-158400 USD yearly",
+      location: "USA",
+    }),
+  );
   const ranked = rankCandidates(profile, board);
   assert.equal(ranked[0]?.id, "desk");
-  assert.ok((ranked[0]?.breakdown.composite ?? 0) >= (ranked[1]?.breakdown.composite ?? 0));
+  assert.equal(ranked[0]?.passed, true);
+  const senior = ranked.find((job) => job.id === "senior");
+  assert.ok(senior);
+  assert.equal(senior.passed, false);
+  assert.ok(senior.gates.some((gate) => /year role/i.test(gate)));
+  assert.ok(senior.gates.some((gate) => /posted pay starts/i.test(gate)));
+  assert.ok(senior.breakdown.interviewProbability < 0.5);
   const engineer = ranked.find((job) => job.id === "engine");
   assert.ok(engineer);
   assert.equal(engineer.passed, false);
