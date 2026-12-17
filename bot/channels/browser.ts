@@ -1,6 +1,6 @@
 import { defineChannel, GET, POST } from "@grok/agent-sdk/channels";
 import * as z from "zod/v4";
-import { browserShot, clickBrowser, readBrowser, typeBrowser } from "../lib/browser.js";
+import { browserHold, browserShot, clickBrowser, readBrowser, typeBrowser } from "../lib/browser.js";
 import { victorRouteAuth } from "../lib/http-auth.js";
 
 const VIEW = `<!doctype html>
@@ -20,8 +20,7 @@ const VIEW = `<!doctype html>
 <body>
   <header>
     <strong>Victor browser.</strong>
-    This is the same page minimized in the chat. Click a field, then type. Passwords stay in this browser and are not sent to the chat.
-    When the account is open, reply continue.
+    When a check is waiting, finish it in the Chrome window, then reply continue. The card is only a preview during that wait.
   </header>
   <img id="page" alt="Application page" src="shot">
   <form id="keys">
@@ -62,9 +61,13 @@ export default defineChannel({
     GET("/status", {
       querySchema: z.object({}),
       async handler() {
+        const hold = browserHold();
+        if (hold.paused && hold.page !== undefined) {
+          return Response.json({ title: hold.page.title, pageUrl: hold.page.pageUrl, needsSignIn: true, paused: true });
+        }
         try {
           const page = await readBrowser();
-          return Response.json({ title: page.title, pageUrl: page.pageUrl, needsSignIn: page.needsSignIn });
+          return Response.json({ title: page.title, pageUrl: page.pageUrl, needsSignIn: page.needsSignIn, paused: false });
         } catch {
           return new Response("Victor's browser is not open.", { status: 404 });
         }
@@ -84,6 +87,7 @@ export default defineChannel({
         y: z.number().min(0).max(4000),
       }),
       async handler(_request, { body }) {
+        if (browserHold().paused) return Response.json({ ok: false, paused: true }, { status: 409 });
         await clickBrowser(body.x, body.y);
         return Response.json({ ok: true });
       },
@@ -93,6 +97,7 @@ export default defineChannel({
         text: z.string().min(1).max(500),
       }),
       async handler(_request, { body }) {
+        if (browserHold().paused) return Response.json({ ok: false, paused: true }, { status: 409 });
         await typeBrowser(body.text);
         return Response.json({ ok: true });
       },

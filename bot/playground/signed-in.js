@@ -312,6 +312,7 @@
   root.append(style, bar, stage);
 
   let open = false;
+  let holding = false;
   let previousUrl = "";
   let misses = 0;
 
@@ -325,6 +326,7 @@
   bar.addEventListener("click", () => setOpen(!open));
 
   page.addEventListener("click", (event) => {
+    if (holding) return;
     const rect = page.getBoundingClientRect();
     if (rect.width === 0 || rect.height === 0) return;
     const x = (event.clientX - rect.left) * (page.naturalWidth / rect.width);
@@ -340,7 +342,7 @@
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     const text = field.value;
-    if (text === "") return;
+    if (holding || text === "") return;
     field.value = "";
     fetch(base + "/type", {
       method: "POST",
@@ -369,6 +371,12 @@
       const status = await fetch(base + "/status", { credentials: "include", cache: "no-store" });
       if (status.ok) {
         const body = await status.json();
+        holding = Boolean(body && body.paused);
+        page.style.cursor = holding ? "default" : "crosshair";
+        form.hidden = holding;
+        note.textContent = holding
+          ? "Finish the check in Victor's Chrome window, then reply continue."
+          : "Passwords stay in this browser. When the account is open, reply continue.";
         if (body && typeof body.pageUrl === "string") {
           try {
             host.textContent = new URL(body.pageUrl).host;

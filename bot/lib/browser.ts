@@ -1,4 +1,5 @@
 import { spawn } from "node:child_process";
+import { readdirSync, readFileSync } from "node:fs";
 import type { PreparedApplication, ResumeFacts } from "./form.js";
 
 const DEBUG_PORT = 9333;
@@ -13,6 +14,9 @@ let pageSocketUrl = "";
 let nextId = 1;
 const waiters = new Map<number, Waiter>();
 let starting: Promise<void> | undefined;
+let pausedForPerson = false;
+let pausedPage: BrowserPage | undefined;
+let pausedShot: Buffer | undefined;
 
 export type BrowserPage = {
   pageUrl: string;
@@ -36,7 +40,8 @@ type PageSnapshot = {
 export function signInRequired(url: string, text: string, hasPassword: boolean, hasChallenge = false): boolean {
   if (hasPassword || hasChallenge) return true;
   if (/\/(login|signin|sign-in|signup|sign-up|create-account|auth)(?:\/|$|\?|#)/i.test(url)) return true;
-  return /sign in to|log in to|create an account|verify you are human|verify you.?re human/i.test(text.slice(0, 4000));
+  if (/cdn-cgi\/challenge|challenges\.cloudflare\.com/i.test(url)) return true;
+  return /sign in to|log in to|create an account|verify you are human|verify you.?re human|just a moment|checking your browser/i.test(text.slice(0, 4000));
 }
 
 export function browserViewUrl(): string {
@@ -55,6 +60,7 @@ type SignInHandoff = PreparedApplication & {
 };
 
 const IN_CHAT = "minimized in the chat, above the message box";
+const WINDOW = "Victor's Chrome window. Finish the check there, then reply continue.";
 
 /** Open the employer page when a sign-in or a human check hides the form. */
 export async function handoffSignIn(prepared: PreparedApplication, facts: ResumeFacts): Promise<SignInHandoff> {
@@ -68,7 +74,7 @@ export async function handoffSignIn(prepared: PreparedApplication, facts: Resume
         needsSignIn: true,
         browserUrl: browser.viewUrl,
         pageUrl: browser.pageUrl,
-        where: IN_CHAT,
+        where: WINDOW,
         submitted: false as const,
       };
     }
@@ -85,7 +91,7 @@ export async function handoffSignIn(prepared: PreparedApplication, facts: Resume
       submitted: false as const,
     };
   } catch {
-    return { ...prepared, needsSignIn: true, browserUrl: browserViewUrl(), where: IN_CHAT, submitted: false as const };
+    return { ...prepared, needsSignIn: true, browserUrl: browserViewUrl(), where: WINDOW, submitted: false as const };
   }
 }
 
@@ -112,7 +118,23 @@ export async function openApplyBrowser(url: string): Promise<BrowserPage & { vie
     }
   }
   const page = await readBrowser();
+  if (page.needsSignIn) {
+    const held = await holdForPerson(page);
+    return { ...held, viewUrl: browserViewUrl() };
+  }
   return { ...page, viewUrl: browserViewUrl() };
+}
+
+/** Read the live page again after the person finishes the check in the Chrome window. */
+export async function resumeAndRead(): Promise<BrowserPage> {
+  pausedForPerson = false;
+  const page = await readBrowser();
+  if (page.needsSignIn) return holdForPerson(page);
+  return page;
+}
+
+export function browserHold(): { paused: boolean; page?: BrowserPage } {
+  return { paused: pausedForPerson, page: pausedPage };
 }
 
 export async function readBrowser(): Promise<BrowserPage> {
@@ -145,6 +167,7 @@ export async function fillBrowser(facts: ResumeFacts): Promise<string[]> {
 }
 
 export async function clickBrowser(x: number, y: number): Promise<void> {
+  if (pausedForPerson) throw new Error("Finish the check in Victor's Chrome window, then reply continue.");
   await ensureBrowser();
   const point = { x: Math.round(x), y: Math.round(y), button: "left", clickCount: 1 };
   await send("Input.dispatchMouseEvent", { ...point, type: "mousePressed" });
@@ -153,11 +176,13 @@ export async function clickBrowser(x: number, y: number): Promise<void> {
 
 /** Type into the field the person focused. The text is not stored or returned. */
 export async function typeBrowser(text: string): Promise<void> {
+  if (pausedForPerson) throw new Error("Finish the check in Victor's Chrome window, then reply continue.");
   await ensureBrowser();
   await send("Input.insertText", { text });
 }
 
 export async function browserShot(): Promise<Buffer | undefined> {
+  if (pausedForPerson) return pausedShot;
   try {
     await ensureBrowser();
     const shot = await send("Page.captureScreenshot", { format: "png" });
@@ -168,7 +193,64 @@ export async function browserShot(): Promise<Buffer | undefined> {
   }
 }
 
+async function holdForPerson(page: BrowserPage): Promise<BrowserPage> {
+  try {
+    const shot = await send("Page.captureScreenshot", { format: "png" });
+    const data = shot.data;
+    if (typeof data === "string") pausedShot = Buffer.from(data, "base64");
+  } catch {
+    // The last preview is enough while the person uses the window.
+  }
+  pausedPage = { ...page, needsSignIn: true };
+  pausedForPerson = true;
+  const current = socket;
+  socket = undefined;
+  pageSocketUrl = "";
+  for (const [id, waiter] of waiters) {
+    waiters.delete(id);
+    waiter.reject(new Error("Paused for a human check."));
+  }
+  current?.close();
+  return pausedPage;
+}
+
+async function headlessVersion(): Promise<boolean> {
+  try {
+    const response = await fetch(`http://127.0.0.1:${DEBUG_PORT}/json/version`, { signal: AbortSignal.timeout(500) });
+    if (!response.ok) return false;
+    const body = await response.json() as { Browser?: string; "User-Agent"?: string };
+    return /headless/i.test(`${body.Browser ?? ""} ${body["User-Agent"] ?? ""}`);
+  } catch {
+    return false;
+  }
+}
+
+function stopHeadlessVictor(): void {
+  let entries: string[] = [];
+  try {
+    entries = readdirSync("/proc");
+  } catch {
+    return;
+  }
+  for (const entry of entries) {
+    if (!/^\d+$/.test(entry)) continue;
+    let command = "";
+    try {
+      command = readFileSync(`/proc/${entry}/cmdline`, "utf8").replaceAll("\0", " ");
+    } catch {
+      continue;
+    }
+    if (!command.includes("victor-apply-chrome") || !command.includes("--headless") || !command.includes("remote-debugging-port=9333")) continue;
+    try {
+      process.kill(Number(entry), "SIGTERM");
+    } catch {
+      // The process already exited.
+    }
+  }
+}
+
 async function ensureBrowser(): Promise<void> {
+  if (pausedForPerson) throw new Error("Victor's browser is waiting in the Chrome window.");
   if (socket !== undefined && socket.readyState === WebSocket.OPEN) return;
   if (starting !== undefined) return starting;
   starting = connectBrowser().finally(() => {
@@ -179,6 +261,14 @@ async function ensureBrowser(): Promise<void> {
 
 async function connectBrowser(): Promise<void> {
   let version = await debugVersion();
+  if (version !== undefined && await headlessVersion()) {
+    stopHeadlessVictor();
+    for (let attempt = 0; attempt < 20; attempt += 1) {
+      if (await debugVersion() === undefined) break;
+      await delay(200);
+    }
+    version = undefined;
+  }
   if (version === undefined) {
     const child = spawn(CHROME, [
       "--no-sandbox",
@@ -188,8 +278,9 @@ async function connectBrowser(): Promise<void> {
       "--no-default-browser-check",
       "--password-store=basic",
       "--force-device-scale-factor=1",
-      "--headless=new",
+      "--start-maximized",
       "--window-size=1280,800",
+      "--window-position=40,40",
       `--user-data-dir=${PROFILE}`,
       `--remote-debugging-port=${DEBUG_PORT}`,
       "--remote-debugging-address=127.0.0.1",
@@ -348,7 +439,7 @@ const PAGE_SNAPSHOT = `(() => {
     title: document.title || "",
     text: document.body ? document.body.innerText.slice(0, 4000) : "",
     hasPassword: [...document.querySelectorAll("input[type=password]")].some(shown),
-    hasChallenge: [...document.querySelectorAll("iframe[src*='turnstile'], iframe[src*='recaptcha'], iframe[src*='hcaptcha'], .cf-turnstile")].some(shown),
+    hasChallenge: [...document.querySelectorAll("iframe[src*='turnstile'], iframe[src*='recaptcha'], iframe[src*='hcaptcha'], iframe[src*='challenges.cloudflare.com'], .cf-turnstile, #challenge-running, #cf-challenge-running")].some(shown) || /just a moment|checking your browser|verify you are human/i.test((document.body && document.body.innerText || "").slice(0, 2000)),
     hasAccountGate: [...document.querySelectorAll("dialog[open], [role=dialog]")].some((node) => {
       if (!shown(node)) return false;
       return /sign in|log in|create an account|create a free|upload your résumé|upload your resume/i.test(node.innerText || "");

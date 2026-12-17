@@ -1,15 +1,15 @@
 import { prompt } from "@grok/agent-sdk";
 import { defineTool } from "@grok/agent-sdk/tools";
 import * as z from "zod/v4";
-import { browserViewUrl, fillBrowser, openApplyBrowser, readBrowser } from "../lib/browser.js";
+import { browserViewUrl, fillBrowser, openApplyBrowser, resumeAndRead } from "../lib/browser.js";
 import { factsFromResume } from "../lib/form.js";
 import { loadApplication, loadProfile, SIGN_IN_REASON, signedInUser } from "../lib/records.js";
 
 export default defineTool({
   description: prompt`
-    Read the minimized browser in the chat after the person says they finished the account sign-in.
-    Call this when they reply continue. If the page still needs a sign-in, ask them to expand that browser and finish it there.
-    Fill routine fields that are visible. Never type a password. Do not submit. Do not send them to a separate Chrome tab.
+    Read Victor's Chrome window after the person says they finished the check or the sign-in.
+    Call this when they reply continue. If the check is still there, ask them to finish it in that window.
+    Fill routine fields that are visible. Never type a password. Do not submit.
   `,
   effect: "write",
   inputSchema: z.object({
@@ -23,7 +23,7 @@ export default defineTool({
     if (record === undefined) throw new Error("No application is open for that job.");
     let page;
     try {
-      page = await readBrowser();
+      page = await resumeAndRead();
     } catch {
       page = undefined;
     }
@@ -35,7 +35,7 @@ export default defineTool({
           ready: false,
           jobId,
           browserUrl: browserViewUrl(),
-          where: "minimized in the chat, above the message box",
+          where: "Victor's Chrome window",
           reason: "Victor's browser did not open. Ask them to reply continue again.",
         };
       }
@@ -47,8 +47,8 @@ export default defineTool({
         needsSignIn: true,
         browserUrl: browserViewUrl(),
         pageUrl: page.pageUrl,
-        where: "minimized in the chat, above the message box",
-        reason: "The employer page is minimized in the chat above the message box. Ask them to expand it, finish the account sign-in there, and reply continue.",
+        where: "Victor's Chrome window",
+        reason: "A check or sign-in is waiting in Victor's Chrome window. Ask them to finish it there, then reply continue. Victor fills the rest and does not submit.",
       };
     }
     const profile = await loadProfile(ctx.host.kv, userId);
