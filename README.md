@@ -152,40 +152,6 @@ The run considered 153 postings. Eight cleared the bar inside a top three. Zero 
 
 **Where the board was empty, and where the match is still loose.** Helen, Darren, and Marco had the right years and floors, and the feeds returned nothing for bedside nurse, electrician, and cook. Grace has 17 classroom years. Her years clear a manager title and a $200,700 start, so Victor offered a data science manager role and a senior data analyst role. That is a vocabulary overlap, not a career match, and it is the gap this run still shows.
 
-### LinkedIn post
-
-Copy from the block below. The names are test profiles.
-
-```text
-I have been building Victor, a career assistant that interviews someone one question at a time, keeps a private profile, and only then looks at live jobs.
-
-Before it recommends anything, the posting has to clear a fit score of 70, the title has to match the years of paid work, and the starting pay has to sit inside a ceiling for those years. A page that is closed, older than 45 days, or behind a login is left out. Victor does not scrape LinkedIn, Indeed, or Monster. He reads public feeds and opens the source page.
-
-I ran 10 synthetic profiles through that path on 17 December 2026. Same 25 questions. Careers from a first job to 22 years in farm-equipment sales. 153 postings considered. 8 offers inside a top three.
-
-The rule that mattered: zero paid years cannot be offered a senior, manager, or director title, and cannot be offered a job whose posted pay starts above $90,000. When that rule trips, the score caps at 55 and the interview probability drops to 0.22.
-
-Three profiles had no paid work.
-
-Maya, 18, wants a first customer-service job at a $33,000 floor. Victor read 35 postings and offered none. The closest were hourly customer-care roles, held for a clearance, a score of 69, and a 2-year requirement.
-
-Andre is moving into office work after 12 years at home, floor $42,000. Of 6 postings, one cleared: a US content-reviewer role, score 72, interview probability 0.54.
-
-Priya finished a coding bootcamp and wants junior software, floor $55,000. Of 30 postings, the senior engineering roles were dropped. The closest job that remained starts at $90,000 and asks for 4 years, so it was held at 73.
-
-Where the years matched the title, the offers stayed.
-
-Naomi, 8 years in accounting, was offered two Senior Accountant roles, scores 94 and 92. One of those is posted at $90,000–$110,000. A third scored 90 and was held because it requires a bachelor's degree.
-
-Ruth, 22 years selling equipment to farms, was offered a regional sales director role (score 91) and an enterprise sales director role posted at $370,000–$440,000 (score 89). A lead role that scored 91 was held for a bachelor's degree.
-
-The empty boards are part of the result. Bedside nursing, licensed electrical work, and kitchen jobs returned no postings from the feeds Victor can read.
-
-One miss is still in the numbers. A high school science teacher with 17 years was offered a data science manager role at $200,700–$250,900 because the word "science" overlapped and her years cleared a manager title. Years and pay are gated. Domain overlap is the next gap.
-
-Victor drafts an application only after the person approves it, and nothing counts as submitted until the employer says so.
-```
-
 ## License
 
 Private project. All rights reserved unless a license file is added.
