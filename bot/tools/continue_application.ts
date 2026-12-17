@@ -1,14 +1,14 @@
 import { prompt } from "@grok/agent-sdk";
 import { defineTool } from "@grok/agent-sdk/tools";
 import * as z from "zod/v4";
-import { browserViewUrl, fillBrowser, readBrowser } from "../lib/browser.js";
+import { browserViewUrl, fillBrowser, openApplyBrowser, resumeAndRead } from "../lib/browser.js";
 import { factsFromResume } from "../lib/form.js";
 import { loadApplication, loadProfile, SIGN_IN_REASON, signedInUser } from "../lib/records.js";
 
 export default defineTool({
   description: prompt`
-    Read Victor's browser after the person says they finished the account sign-in.
-    Call this when they reply continue. If the page still needs a sign-in, ask them to finish it in the browser.
+    Read Victor's Chrome window after the person says they finished the check or the sign-in.
+    Call this when they reply continue. If the check is still there, ask them to finish it in that window.
     Fill routine fields that are visible. Never type a password. Do not submit.
   `,
   effect: "write",
@@ -23,23 +23,32 @@ export default defineTool({
     if (record === undefined) throw new Error("No application is open for that job.");
     let page;
     try {
-      page = await readBrowser();
+      page = await resumeAndRead();
     } catch {
-      return {
-        ready: false,
-        jobId,
-        browserUrl: browserViewUrl(),
-        reason: "Victor's browser is not open. Ask the person to open the browser link from the last reply.",
-      };
+      page = undefined;
     }
-    if (page.needsSignIn) {
+    if (page === undefined || (!page.needsSignIn && !page.hasFields)) {
+      try {
+        page = await openApplyBrowser(record.url);
+      } catch {
+        return {
+          ready: false,
+          jobId,
+          browserUrl: browserViewUrl(),
+          where: "Victor's Chrome window",
+          reason: "Victor's browser did not open. Ask them to reply continue again.",
+        };
+      }
+    }
+    if (page.needsSignIn || !page.hasFields) {
       return {
         ready: false,
         jobId,
         needsSignIn: true,
         browserUrl: browserViewUrl(),
         pageUrl: page.pageUrl,
-        reason: "The page still needs the person to finish sign-in in Victor's browser. Ask them to do that, then reply continue. Do not ask for the password.",
+        where: "Victor's Chrome window",
+        reason: "A check or sign-in is waiting in Victor's Chrome window. Ask them to finish it there, then reply continue. Victor fills the rest and does not submit.",
       };
     }
     const profile = await loadProfile(ctx.host.kv, userId);
@@ -50,6 +59,7 @@ export default defineTool({
       needsSignIn: false,
       pageUrl: page.pageUrl,
       title: page.title,
+      where: "minimized in the chat, above the message box",
       filled,
       submitted: false,
     };
