@@ -6,6 +6,7 @@
   "scripts": {
     "check": "tsc --noEmit",
     "test": "node node_modules/tsx/dist/cli.mjs --test bot/lib/*.test.ts",
+    "intake-search": "node node_modules/tsx/dist/cli.mjs bot/lib/intake-search-run.ts",
     "postinstall": "node scripts/patch-playground-signin.mjs",
     "dev": "agent-sdk dev"
   },
