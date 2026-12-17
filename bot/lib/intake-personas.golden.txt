@@ -1,0 +1,700 @@
+Victor intake questionnaire — fixed persona baseline
+Fixture: bot/lib/intake-personas.ts
+Scoring: scoreInterests in bot/lib/riasec.ts. Each Holland letter is the average of its two ratings.
+Rating order matches interview questions 2, 4, 6, 8, 10, 12, 20, 21, 22, 23, 24, and 25.
+Recreate this result with npm test. The test fails when this text changes.
+To compare a later period, copy bot/lib/intake-personas.golden.txt before you change the fixture.
+
+People: 10. No paid work history: 3.
+
+Summary
+Maya Chen | Customer service | no paid work | onsite | Sequim, Washington | floor $33,000 | code CSI | R 2.00  I 2.50  A 1.50  S 4.50  E 2.00  C 5.00
+Andre Williams | Office administration | no paid work | hybrid | Port Angeles, Washington | floor $42,000 | code CIS | R 1.00  I 3.50  A 1.50  S 3.00  E 1.50  C 5.00
+Priya Shah | Software | no paid work | remote | Portland, Oregon | floor $55,000 | code ICA | R 2.00  I 5.00  A 3.50  S 2.00  E 2.00  C 4.00
+Luis Ortega | Software | 3 paid years | hybrid | Seattle, Washington | floor $120,000 | code ICA | R 2.00  I 5.00  A 3.50  S 2.00  E 2.00  C 4.50
+Helen Okonkwo | Healthcare | 14 paid years | onsite | Tacoma, Washington | floor $85,000 | code SCI | R 2.50  I 3.50  A 1.00  S 5.00  E 2.50  C 5.00
+Darren Holt | Skilled trades | 11 paid years | onsite | Clallam County, Washington | floor $78,000 | code RCI | R 5.00  I 3.00  A 1.50  S 2.50  E 2.00  C 4.50
+Naomi Brooks | Accounting | 8 paid years | hybrid | Olympia, Washington | floor $70,000 | code CIS | R 1.00  I 4.00  A 1.00  S 2.00  E 1.50  C 5.00
+Marco Diaz | Hospitality | 6 paid years | onsite | Portland, Oregon | floor $52,000 | code ARC | R 4.00  I 2.50  A 5.00  S 2.50  E 2.50  C 3.50
+Grace Nguyen | Education | 17 paid years | onsite | Port Angeles, Washington | floor $68,000 | code SIC | R 2.50  I 4.00  A 3.50  S 5.00  E 1.50  C 4.00
+Ruth Callahan | Agricultural equipment sales | 22 paid years | hybrid | Yakima, Washington | floor $90,000 | code ERC | R 3.50  I 2.00  A 1.00  S 2.50  E 5.00  C 3.50
+
+========================================================================
+Maya Chen (maya-chen)
+Graduated high school this spring. No paid work history. Wants a first onsite job at a counter or clinic desk.
+Age: 18
+Industry: Customer service
+Paid work history: no
+Years of paid work: 0
+Headline: High school graduate seeking a first customer-service job
+Location: Sequim, Washington
+Work mode: onsite
+Income floor: $33,000
+Non-negotiables: No overnight shifts, no bachelor's degree requirement, no unpaid travel.
+Holland code: CSI
+Holland scores (1–5 average): R 2.00  I 2.50  A 1.50  S 4.50  E 2.00  C 5.00
+Top families: C: Accounting, finance operations, administration, compliance, and process control. S: Teaching, counseling, health support, human resources, and community services. I: Research, software, data, engineering analysis, and laboratory science.
+Ratings: 2, 3, 2, 5, 2, 5, 2, 2, 1, 4, 2, 5
+Answers:
+1. [strengths] What do people already rely on you for, even when it is not your job title? Tell me about one result you produced that did not depend on the title.
+   Friends ask me to keep the group on time and to explain homework. I organized a fundraiser table that raised $640 without a job title.
+2. [R] When a machine, vehicle, or piece of equipment breaks, do you want to be the person who fixes it, or do you want that work to go to someone else?
+   I want a broken machine or vehicle to go to someone else, unless it is a simple fix at home.
+3. [energy] Describe a task that makes you lose track of time. What are you actually doing during it?
+   I lose track of time arranging a shift board and greeting people so nobody is left waiting.
+4. [I] How do you feel about being the person who digs into why a system, a dataset, or an experiment went wrong?
+   I will look at a wrong result, and I do not want a whole day inside a broken dataset.
+5. [values] For the work you want next, which one matters most: mastery, helping people, creative freedom, status, security, or money? Say why the others lose.
+   Helping people matters most. Security is close. Mastery can wait, and status and money are not why I want a first job.
+6. [A] Do you want your days spent designing, writing, or making something original, or would that kind of work drain you?
+   Spending the day designing, writing, or making something original would drain me.
+7. [drain] Name a kind of task that drains you even when you are good at it.
+   Cold calls drain me even when I can read a script.
+8. [S] Do you want to spend the day teaching, coaching, or taking care of other people?
+   I want the day helping people through a counter, a clinic desk, or a classroom-aide role.
+9. [environment] What do the room, the schedule, and the people around you need to be like for you to do good work? Include remote, hybrid, onsite, or flexible, and the city or region you can work from.
+   A predictable daytime schedule, a calm room, and a manager I can see. Onsite in Sequim, Washington.
+10. [E] Do you want to lead, sell, or persuade people toward a decision, or does that kind of influence wear you out?
+   Persuading people toward a big decision wears me out. I can explain a process.
+11. [extraversion] Do you do your best work around other people, or after long stretches alone?
+   I do my best work around other people in short bursts, not alone all day.
+12. [C] How do you feel about being responsible for records, schedules, and procedures staying accurate?
+   I want the records and the schedule to be right. That is the part people already trust me with.
+13. [conscientiousness] When a plan falls apart, do you rebuild the checklist or change the plan?
+   When a plan falls apart I rebuild the checklist first.
+14. [income] What is the lowest yearly pay you can accept for the next role, and what would make that number move?
+   The lowest pay I can accept is about $33,000 a year, roughly $16 an hour. It moves up for a bus pass or health coverage.
+15. [openness] Are you pulled toward new, ambiguous problems, or toward a craft you already know how to do well?
+   I want a craft I can learn and then do well, not a brand-new problem every hour.
+16. [nonnegotiable] What will you refuse even for the right title? Travel, nights, a hovering manager, a particular industry, a new degree, or something else?
+   I will refuse overnight shifts, a job that requires a bachelor's degree, and unpaid travel.
+17. [agreeableness] When a teammate is wrong, do you push the point or keep the peace?
+   I keep the peace unless someone could get hurt.
+18. [experience] How many years have you been doing paid work, and what headline would you put on yourself today?
+   I have zero years of paid work. My headline is a high school graduate looking for a first customer-service job.
+19. [stability] How do you handle a week of criticism, shifting priorities, or public pressure?
+   I write the criticism down, ask one question, and do not argue in public.
+20. [R] Would you rather spend a day operating tools or equipment on a site, or stay away from that work?
+   I would stay away from a day of tools or equipment on a site.
+21. [I] Do you want time to study how something works before you act, or do you want to skip the research and move?
+   I want a short explanation, then I want to move. I do not want a research project.
+22. [A] If nobody asked you to, would you still write, design, or make things?
+   I would not spend a free day designing or writing.
+23. [S] When people are in a conflict or a hard change, do you want to be in that conversation?
+   I will sit in a hard conversation if someone needs a calm person there.
+24. [E] Do you want to negotiate deals or own the outcome of a venture, or do you want that pressure on someone else?
+   I want the pressure of a deal or a venture on someone else.
+25. [C] When the details have to be right, do you want to be the person who checks the work and keeps the process in order?
+   Yes. I want to be the person who checks the list and keeps the process in order.
+
+========================================================================
+Andre Williams (andre-williams)
+Stay-at-home parent for twelve years, now transitioning into paid office work. No employer history. School-hour schedule.
+Age: 38
+Industry: Office administration
+Paid work history: no
+Years of paid work: 0
+Headline: Stay-at-home parent moving into office administration
+Location: Port Angeles, Washington
+Work mode: hybrid
+Income floor: $42,000
+Non-negotiables: No nights, no weekends, no overnight travel, no four-year degree as a condition of the job.
+Holland code: CIS
+Holland scores (1–5 average): R 1.00  I 3.50  A 1.50  S 3.00  E 1.50  C 5.00
+Top families: C: Accounting, finance operations, administration, compliance, and process control. I: Research, software, data, engineering analysis, and laboratory science. S: Teaching, counseling, health support, human resources, and community services.
+Ratings: 1, 3, 2, 3, 2, 5, 1, 4, 1, 3, 1, 5
+Answers:
+1. [strengths] What do people already rely on you for, even when it is not your job title? Tell me about one result you produced that did not depend on the title.
+   The school and the pediatric office rely on me to keep forms, appointments, and snack lists straight. I rebuilt our family's medical folder so a new sitter could follow it.
+2. [R] When a machine, vehicle, or piece of equipment breaks, do you want to be the person who fixes it, or do you want that work to go to someone else?
+   Send a broken machine to someone who wants that work.
+3. [energy] Describe a task that makes you lose track of time. What are you actually doing during it?
+   I lose track of time sorting paperwork into a system other people can use.
+4. [I] How do you feel about being the person who digs into why a system, a dataset, or an experiment went wrong?
+   I like finding which step was skipped. I do not want to debug software.
+5. [values] For the work you want next, which one matters most: mastery, helping people, creative freedom, status, security, or money? Say why the others lose.
+   Security matters most. Helping people is close. Status and creative freedom lose because the household needs a stable schedule and pay.
+6. [A] Do you want your days spent designing, writing, or making something original, or would that kind of work drain you?
+   A day of original design would drain me.
+7. [drain] Name a kind of task that drains you even when you are good at it.
+   Selling, even when I can do it at a school fair, drains me.
+8. [S] Do you want to spend the day teaching, coaching, or taking care of other people?
+   I have taken care of people for years. I want some of that in the job, and not a full day of other people's emotions.
+9. [environment] What do the room, the schedule, and the people around you need to be like for you to do good work? Include remote, hybrid, onsite, or flexible, and the city or region you can work from.
+   Daytime hours that match a school calendar, a quiet desk, and hybrid work with two days at home in Port Angeles, Washington.
+10. [E] Do you want to lead, sell, or persuade people toward a decision, or does that kind of influence wear you out?
+   Leading a pitch wears me out.
+11. [extraversion] Do you do your best work around other people, or after long stretches alone?
+   I need a stretch alone to finish the records, then a short check-in with people.
+12. [C] How do you feel about being responsible for records, schedules, and procedures staying accurate?
+   Accurate records and procedures are the work I want.
+13. [conscientiousness] When a plan falls apart, do you rebuild the checklist or change the plan?
+   When a plan falls apart I rebuild the checklist.
+14. [income] What is the lowest yearly pay you can accept for the next role, and what would make that number move?
+   The lowest yearly pay I can accept is $42,000. It moves up if the job is onsite five days or has no health coverage.
+15. [openness] Are you pulled toward new, ambiguous problems, or toward a craft you already know how to do well?
+   I am pulled toward a craft I can learn well: office coordination.
+16. [nonnegotiable] What will you refuse even for the right title? Travel, nights, a hovering manager, a particular industry, a new degree, or something else?
+   I will refuse nights, weekends, overnight travel, and a new four-year degree as a condition of the job.
+17. [agreeableness] When a teammate is wrong, do you push the point or keep the peace?
+   I keep the peace and write the correction down.
+18. [experience] How many years have you been doing paid work, and what headline would you put on yourself today?
+   I have zero years of paid work. My headline is a stay-at-home parent moving into office administration.
+19. [stability] How do you handle a week of criticism, shifting priorities, or public pressure?
+   I stick to the written priority list and ask which item actually moved.
+20. [R] Would you rather spend a day operating tools or equipment on a site, or stay away from that work?
+   I would stay away from site equipment.
+21. [I] Do you want time to study how something works before you act, or do you want to skip the research and move?
+   I want to know the procedure before I act.
+22. [A] If nobody asked you to, would you still write, design, or make things?
+   I would not write, design, or make things on my own time.
+23. [S] When people are in a conflict or a hard change, do you want to be in that conversation?
+   I can be in a hard conversation, and I do not want that to be the whole job.
+24. [E] Do you want to negotiate deals or own the outcome of a venture, or do you want that pressure on someone else?
+   I want deal and venture pressure on someone else.
+25. [C] When the details have to be right, do you want to be the person who checks the work and keeps the process in order?
+   Yes. Checking the work is what I am good at.
+
+========================================================================
+Priya Shah (priya-shah)
+Finished a coding bootcamp. Projects and classmates only. No paid work history. Wants a junior software role.
+Age: 24
+Industry: Software
+Paid work history: no
+Years of paid work: 0
+Headline: Bootcamp graduate seeking a junior software role
+Location: Portland, Oregon
+Work mode: remote
+Income floor: $55,000
+Non-negotiables: No existing computer-science degree requirement, no weekly night on-call, no unpaid overtime as the norm.
+Holland code: ICA
+Holland scores (1–5 average): R 2.00  I 5.00  A 3.50  S 2.00  E 2.00  C 4.00
+Top families: I: Research, software, data, engineering analysis, and laboratory science. C: Accounting, finance operations, administration, compliance, and process control. A: Design, writing, media, architecture, and other original creative work.
+Ratings: 2, 5, 3, 2, 2, 4, 2, 5, 4, 2, 2, 4
+Answers:
+1. [strengths] What do people already rely on you for, even when it is not your job title? Tell me about one result you produced that did not depend on the title.
+   Classmates rely on me to trace a bug. I found why a group project kept failing a test by reading the log, without a job title.
+2. [R] When a machine, vehicle, or piece of equipment breaks, do you want to be the person who fixes it, or do you want that work to go to someone else?
+   I will fix a computer. I do not want vehicle or heavy-equipment work.
+3. [energy] Describe a task that makes you lose track of time. What are you actually doing during it?
+   I lose track of time reading an error and changing one thing until the test passes.
+4. [I] How do you feel about being the person who digs into why a system, a dataset, or an experiment went wrong?
+   Digging into why a system went wrong is the work I want.
+5. [values] For the work you want next, which one matters most: mastery, helping people, creative freedom, status, security, or money? Say why the others lose.
+   Mastery matters most. Money can come later. Status and creative freedom lose to getting the system right.
+6. [A] Do you want your days spent designing, writing, or making something original, or would that kind of work drain you?
+   I want to make software. A day of visual design would be mixed, not the core of the job.
+7. [drain] Name a kind of task that drains you even when you are good at it.
+   Unstructured networking events drain me.
+8. [S] Do you want to spend the day teaching, coaching, or taking care of other people?
+   I can explain a bug to a classmate. I do not want a day of caregiving.
+9. [environment] What do the room, the schedule, and the people around you need to be like for you to do good work? Include remote, hybrid, onsite, or flexible, and the city or region you can work from.
+   A quiet remote day, headphones on, with home base in Portland, Oregon. A standup is enough people.
+10. [E] Do you want to lead, sell, or persuade people toward a decision, or does that kind of influence wear you out?
+   Persuading a buyer wears me out.
+11. [extraversion] Do you do your best work around other people, or after long stretches alone?
+   I do my best work in long stretches alone, then a short review.
+12. [C] How do you feel about being responsible for records, schedules, and procedures staying accurate?
+   I want the steps written down so the next person can repeat the fix.
+13. [conscientiousness] When a plan falls apart, do you rebuild the checklist or change the plan?
+   I change the plan when the checklist is about the wrong problem, and then I write the new checklist.
+14. [income] What is the lowest yearly pay you can accept for the next role, and what would make that number move?
+   The lowest yearly pay I can accept is $55,000. It moves up for a city with higher rent.
+15. [openness] Are you pulled toward new, ambiguous problems, or toward a craft you already know how to do well?
+   I am pulled toward new, ambiguous problems.
+16. [nonnegotiable] What will you refuse even for the right title? Travel, nights, a hovering manager, a particular industry, a new degree, or something else?
+   I will refuse a role that requires an existing computer-science degree, night on-call every week, or unpaid overtime as the norm.
+17. [agreeableness] When a teammate is wrong, do you push the point or keep the peace?
+   I push the point on the technical fact, then I stop.
+18. [experience] How many years have you been doing paid work, and what headline would you put on yourself today?
+   I have zero years of paid work. My headline is a bootcamp graduate seeking a junior software role.
+19. [stability] How do you handle a week of criticism, shifting priorities, or public pressure?
+   I separate the comment from the person, rewrite the task, and sleep before I answer a public thread.
+20. [R] Would you rather spend a day operating tools or equipment on a site, or stay away from that work?
+   I would stay away from a construction site. A keyboard is the tool I want.
+21. [I] Do you want time to study how something works before you act, or do you want to skip the research and move?
+   I want time to study how something works before I change it.
+22. [A] If nobody asked you to, would you still write, design, or make things?
+   Yes. I would still build small tools if nobody asked.
+23. [S] When people are in a conflict or a hard change, do you want to be in that conversation?
+   I do not want to be the person in the conflict.
+24. [E] Do you want to negotiate deals or own the outcome of a venture, or do you want that pressure on someone else?
+   I want commercial pressure on someone else.
+25. [C] When the details have to be right, do you want to be the person who checks the work and keeps the process in order?
+   Yes, for the tests and the release checklist.
+
+========================================================================
+Luis Ortega (luis-ortega)
+Junior software engineer with three years of paid product work. Wants to stay technical.
+Age: 26
+Industry: Software
+Paid work history: yes
+Years of paid work: 3
+Headline: Software engineer who makes deploys boring
+Location: Seattle, Washington
+Work mode: hybrid
+Income floor: $120,000
+Non-negotiables: No hovering manager, no weekly unpaid weekend deploys, no role that is mostly sales.
+Holland code: ICA
+Holland scores (1–5 average): R 2.00  I 5.00  A 3.50  S 2.00  E 2.00  C 4.50
+Top families: I: Research, software, data, engineering analysis, and laboratory science. C: Accounting, finance operations, administration, compliance, and process control. A: Design, writing, media, architecture, and other original creative work.
+Ratings: 2, 5, 3, 2, 2, 4, 2, 5, 4, 2, 2, 5
+Answers:
+1. [strengths] What do people already rely on you for, even when it is not your job title? Tell me about one result you produced that did not depend on the title.
+   The team relies on me to untangle a flaky deploy. Last quarter I cut a 40-minute build to 12 minutes.
+2. [R] When a machine, vehicle, or piece of equipment breaks, do you want to be the person who fixes it, or do you want that work to go to someone else?
+   I will open a workstation. Send a vehicle to a technician.
+3. [energy] Describe a task that makes you lose track of time. What are you actually doing during it?
+   I lose track of time tracing a production error with the logs open.
+4. [I] How do you feel about being the person who digs into why a system, a dataset, or an experiment went wrong?
+   I want that investigation. Finding why a system went wrong is the good part of the job.
+5. [values] For the work you want next, which one matters most: mastery, helping people, creative freedom, status, security, or money? Say why the others lose.
+   Mastery matters most. Helping people and money are real, and they lose to getting better at the craft.
+6. [A] Do you want your days spent designing, writing, or making something original, or would that kind of work drain you?
+   I like making the product. A day of pure visual design is not my day.
+7. [drain] Name a kind of task that drains you even when you are good at it.
+   Writing status slides for executives drains me even though I can do it.
+8. [S] Do you want to spend the day teaching, coaching, or taking care of other people?
+   I will mentor a new hire for an hour. I do not want a teaching day.
+9. [environment] What do the room, the schedule, and the people around you need to be like for you to do good work? Include remote, hybrid, onsite, or flexible, and the city or region you can work from.
+   Hybrid in Seattle, two days in a quiet office, and no open-floor shouting.
+10. [E] Do you want to lead, sell, or persuade people toward a decision, or does that kind of influence wear you out?
+   I can explain a technical decision. Selling wears me out.
+11. [extraversion] Do you do your best work around other people, or after long stretches alone?
+   I do the hard work alone and use people for review.
+12. [C] How do you feel about being responsible for records, schedules, and procedures staying accurate?
+   I want the runbook accurate.
+13. [conscientiousness] When a plan falls apart, do you rebuild the checklist or change the plan?
+   I change the plan and then write the new checklist.
+14. [income] What is the lowest yearly pay you can accept for the next role, and what would make that number move?
+   The lowest yearly pay I can accept is $120,000. It moves up for on-call every week.
+15. [openness] Are you pulled toward new, ambiguous problems, or toward a craft you already know how to do well?
+   I want ambiguous problems inside a craft I already know.
+16. [nonnegotiable] What will you refuse even for the right title? Travel, nights, a hovering manager, a particular industry, a new degree, or something else?
+   I will refuse a hovering manager, weekly unpaid weekend deploys, and a role that is mostly sales.
+17. [agreeableness] When a teammate is wrong, do you push the point or keep the peace?
+   I push the technical point.
+18. [experience] How many years have you been doing paid work, and what headline would you put on yourself today?
+   I have three years of paid software work. My headline is a software engineer who makes deploys boring.
+19. [stability] How do you handle a week of criticism, shifting priorities, or public pressure?
+   I log the criticism, ship a smaller slice, and do not perform certainty I do not have.
+20. [R] Would you rather spend a day operating tools or equipment on a site, or stay away from that work?
+   I would stay off a job site.
+21. [I] Do you want time to study how something works before you act, or do you want to skip the research and move?
+   I want to study how it works before I act.
+22. [A] If nobody asked you to, would you still write, design, or make things?
+   Yes. I would still build small tools and notes if nobody asked.
+23. [S] When people are in a conflict or a hard change, do you want to be in that conversation?
+   I will join a conflict only when it is about the work.
+24. [E] Do you want to negotiate deals or own the outcome of a venture, or do you want that pressure on someone else?
+   I do not want to own the outcome of a venture.
+25. [C] When the details have to be right, do you want to be the person who checks the work and keeps the process in order?
+   Yes. I want the checklist that keeps a release honest.
+
+========================================================================
+Helen Okonkwo (helen-okonkwo)
+Bedside registered nurse with fourteen years of paid hospital work.
+Age: 41
+Industry: Healthcare
+Paid work history: yes
+Years of paid work: 14
+Headline: Bedside nurse who steadies a unit
+Location: Tacoma, Washington
+Work mode: onsite
+Income floor: $85,000
+Non-negotiables: No for-profit hospice quota, no nights-only schedule, no hidden staffing ratios.
+Holland code: SCI
+Holland scores (1–5 average): R 2.50  I 3.50  A 1.00  S 5.00  E 2.50  C 5.00
+Top families: S: Teaching, counseling, health support, human resources, and community services. C: Accounting, finance operations, administration, compliance, and process control. I: Research, software, data, engineering analysis, and laboratory science.
+Ratings: 3, 4, 1, 5, 3, 5, 2, 3, 1, 5, 2, 5
+Answers:
+1. [strengths] What do people already rely on you for, even when it is not your job title? Tell me about one result you produced that did not depend on the title.
+   The floor relies on me when a patient is scared and the chart is behind. I caught a medication mismatch before the dose left the room.
+2. [R] When a machine, vehicle, or piece of equipment breaks, do you want to be the person who fixes it, or do you want that work to go to someone else?
+   I will check a pump or a bed. I do not want to rebuild an engine.
+3. [energy] Describe a task that makes you lose track of time. What are you actually doing during it?
+   I lose track of time teaching a new nurse a calm admission and watching the numbers until they make sense.
+4. [I] How do you feel about being the person who digs into why a system, a dataset, or an experiment went wrong?
+   I want to know why a result does not match the patient. A dataset for its own sake is not my day.
+5. [values] For the work you want next, which one matters most: mastery, helping people, creative freedom, status, security, or money? Say why the others lose.
+   Helping people matters most. Security is close. Status and creative freedom lose.
+6. [A] Do you want your days spent designing, writing, or making something original, or would that kind of work drain you?
+   A day spent designing or making something original would drain me.
+7. [drain] Name a kind of task that drains you even when you are good at it.
+   Fighting an insurance portal for an hour while a patient is waiting drains me.
+8. [S] Do you want to spend the day teaching, coaching, or taking care of other people?
+   Yes. Teaching, coaching, and care are the job I want.
+9. [environment] What do the room, the schedule, and the people around you need to be like for you to do good work? Include remote, hybrid, onsite, or flexible, and the city or region you can work from.
+   Onsite at a hospital in Tacoma, 12-hour days on a posted schedule, and a team that answers when I call.
+10. [E] Do you want to lead, sell, or persuade people toward a decision, or does that kind of influence wear you out?
+   I will advocate for a patient. A sales pitch wears me out.
+11. [extraversion] Do you do your best work around other people, or after long stretches alone?
+   I do my best work around other people.
+12. [C] How do you feel about being responsible for records, schedules, and procedures staying accurate?
+   The record has to be right. That is patient safety.
+13. [conscientiousness] When a plan falls apart, do you rebuild the checklist or change the plan?
+   I rebuild the checklist unless the patient changed the plan.
+14. [income] What is the lowest yearly pay you can accept for the next role, and what would make that number move?
+   The lowest yearly pay I can accept is $85,000. It moves up for mandatory extra weekends.
+15. [openness] Are you pulled toward new, ambiguous problems, or toward a craft you already know how to do well?
+   I want a craft I know, with new patients inside it.
+16. [nonnegotiable] What will you refuse even for the right title? Travel, nights, a hovering manager, a particular industry, a new degree, or something else?
+   I will refuse a for-profit hospice quota, a nights-only schedule with no rotation choice, and a job that hides staffing ratios.
+17. [agreeableness] When a teammate is wrong, do you push the point or keep the peace?
+   I push the point when the care is wrong. I keep the peace on tone.
+18. [experience] How many years have you been doing paid work, and what headline would you put on yourself today?
+   I have fourteen years of paid nursing. My headline is a bedside nurse who steadies a unit.
+19. [stability] How do you handle a week of criticism, shifting priorities, or public pressure?
+   I debrief with one person, then go back to the list. A public pile-on waits until the patient is safe.
+20. [R] Would you rather spend a day operating tools or equipment on a site, or stay away from that work?
+   I will use clinical equipment. I do not want a construction site.
+21. [I] Do you want time to study how something works before you act, or do you want to skip the research and move?
+   I want enough study to be safe, then I act.
+22. [A] If nobody asked you to, would you still write, design, or make things?
+   I would not write or design on my own time for the job.
+23. [S] When people are in a conflict or a hard change, do you want to be in that conversation?
+   Yes. I want to be in the conversation when people are in a hard change.
+24. [E] Do you want to negotiate deals or own the outcome of a venture, or do you want that pressure on someone else?
+   I want venture pressure on someone else.
+25. [C] When the details have to be right, do you want to be the person who checks the work and keeps the process in order?
+   Yes. I want to check the medication and keep the process in order.
+
+========================================================================
+Darren Holt (darren-holt)
+Licensed electrician with eleven years of paid field work in Clallam County.
+Age: 34
+Industry: Skilled trades
+Paid work history: yes
+Years of paid work: 11
+Headline: Licensed electrician who leaves a panel someone else can service
+Location: Clallam County, Washington
+Work mode: onsite
+Income floor: $78,000
+Non-negotiables: No unpaid travel, no residential on-call every night, no contractor that skips permits.
+Holland code: RCI
+Holland scores (1–5 average): R 5.00  I 3.00  A 1.50  S 2.50  E 2.00  C 4.50
+Top families: R: Skilled trades, technicians, transportation, construction, and hands-on operations. C: Accounting, finance operations, administration, compliance, and process control. I: Research, software, data, engineering analysis, and laboratory science.
+Ratings: 5, 3, 2, 3, 2, 5, 5, 3, 1, 2, 2, 4
+Answers:
+1. [strengths] What do people already rely on you for, even when it is not your job title? Tell me about one result you produced that did not depend on the title.
+   Neighbors call me when a breaker trips. I traced a garage fault that two other people had mislabeled.
+2. [R] When a machine, vehicle, or piece of equipment breaks, do you want to be the person who fixes it, or do you want that work to go to someone else?
+   I want to be the person who fixes the machine, the vehicle, or the equipment.
+3. [energy] Describe a task that makes you lose track of time. What are you actually doing during it?
+   I lose track of time pulling a clean run and testing it until the meter reads right.
+4. [I] How do you feel about being the person who digs into why a system, a dataset, or an experiment went wrong?
+   I want the cause when it is in the building. A lab experiment is not my day.
+5. [values] For the work you want next, which one matters most: mastery, helping people, creative freedom, status, security, or money? Say why the others lose.
+   Mastery of the trade matters most. Money follows the license. Status loses.
+6. [A] Do you want your days spent designing, writing, or making something original, or would that kind of work drain you?
+   Original design drains me. I follow the drawing and make it real.
+7. [drain] Name a kind of task that drains you even when you are good at it.
+   Sitting in a sales meeting drains me.
+8. [S] Do you want to spend the day teaching, coaching, or taking care of other people?
+   I will show an apprentice the safe way. I do not want a day of counseling.
+9. [environment] What do the room, the schedule, and the people around you need to be like for you to do good work? Include remote, hybrid, onsite, or flexible, and the city or region you can work from.
+   Onsite in Clallam County, Washington, early starts, a crew that leaves the site clean, and no open office.
+10. [E] Do you want to lead, sell, or persuade people toward a decision, or does that kind of influence wear you out?
+   I will tell a customer what the code requires. Persuading them to buy more wears me out.
+11. [extraversion] Do you do your best work around other people, or after long stretches alone?
+   I do my best work with a small crew, not a crowd, and not fully alone.
+12. [C] How do you feel about being responsible for records, schedules, and procedures staying accurate?
+   The permit and the panel schedule have to match the work.
+13. [conscientiousness] When a plan falls apart, do you rebuild the checklist or change the plan?
+   I rebuild the checklist. The code did not change because the plan did.
+14. [income] What is the lowest yearly pay you can accept for the next role, and what would make that number move?
+   The lowest yearly pay I can accept is $78,000. It moves up for a long commute out of the county or a job with no apprenticeship time.
+15. [openness] Are you pulled toward new, ambiguous problems, or toward a craft you already know how to do well?
+   I am pulled toward a craft I already know how to do well.
+16. [nonnegotiable] What will you refuse even for the right title? Travel, nights, a hovering manager, a particular industry, a new degree, or something else?
+   I will refuse unpaid travel, residential on-call every night, and a contractor that skips permits.
+17. [agreeableness] When a teammate is wrong, do you push the point or keep the peace?
+   I push the point on safety.
+18. [experience] How many years have you been doing paid work, and what headline would you put on yourself today?
+   I have eleven years of paid electrical work. My headline is a licensed electrician who leaves a panel someone else can service.
+19. [stability] How do you handle a week of criticism, shifting priorities, or public pressure?
+   I fix what the criticism named and ignore the volume.
+20. [R] Would you rather spend a day operating tools or equipment on a site, or stay away from that work?
+   I would rather spend the day operating tools on a site.
+21. [I] Do you want time to study how something works before you act, or do you want to skip the research and move?
+   I study the drawing, then I work. I do not want a research career.
+22. [A] If nobody asked you to, would you still write, design, or make things?
+   I might sketch a layout. I would not write or design for its own sake.
+23. [S] When people are in a conflict or a hard change, do you want to be in that conversation?
+   I will settle a site argument about the work. I do not want family-conflict work.
+24. [E] Do you want to negotiate deals or own the outcome of a venture, or do you want that pressure on someone else?
+   I do not want to own the bid pressure.
+25. [C] When the details have to be right, do you want to be the person who checks the work and keeps the process in order?
+   Yes. The inspection fails if the details are wrong.
+
+========================================================================
+Naomi Brooks (naomi-brooks)
+Staff accountant with eight years of paid close-the-books work.
+Age: 32
+Industry: Accounting
+Paid work history: yes
+Years of paid work: 8
+Headline: Accountant who makes the close predictable
+Location: Olympia, Washington
+Work mode: hybrid
+Income floor: $70,000
+Non-negotiables: No hidden adjusting entries, no nights, no sales quota.
+Holland code: CIS
+Holland scores (1–5 average): R 1.00  I 4.00  A 1.00  S 2.00  E 1.50  C 5.00
+Top families: C: Accounting, finance operations, administration, compliance, and process control. I: Research, software, data, engineering analysis, and laboratory science. S: Teaching, counseling, health support, human resources, and community services.
+Ratings: 1, 4, 1, 2, 2, 5, 1, 4, 1, 2, 1, 5
+Answers:
+1. [strengths] What do people already rely on you for, even when it is not your job title? Tell me about one result you produced that did not depend on the title.
+   The controller relies on me to find why a balance does not tie. I closed a month that had been late for a year.
+2. [R] When a machine, vehicle, or piece of equipment breaks, do you want to be the person who fixes it, or do you want that work to go to someone else?
+   Send broken equipment to someone else.
+3. [energy] Describe a task that makes you lose track of time. What are you actually doing during it?
+   I lose track of time reconciling an account until the difference is explained.
+4. [I] How do you feel about being the person who digs into why a system, a dataset, or an experiment went wrong?
+   Yes, when the system is the ledger. I want the reason the number moved.
+5. [values] For the work you want next, which one matters most: mastery, helping people, creative freedom, status, security, or money? Say why the others lose.
+   Security matters most, with mastery beside it. Status and creative freedom lose.
+6. [A] Do you want your days spent designing, writing, or making something original, or would that kind of work drain you?
+   A day of original design would drain me.
+7. [drain] Name a kind of task that drains you even when you are good at it.
+   Entertaining clients drains me even when I am good at the conversation.
+8. [S] Do you want to spend the day teaching, coaching, or taking care of other people?
+   I will train a clerk. Caregiving is not the job.
+9. [environment] What do the room, the schedule, and the people around you need to be like for you to do good work? Include remote, hybrid, onsite, or flexible, and the city or region you can work from.
+   Hybrid in Olympia, a quiet close on a known calendar, and people who answer with the source document.
+10. [E] Do you want to lead, sell, or persuade people toward a decision, or does that kind of influence wear you out?
+   Persuasion wears me out.
+11. [extraversion] Do you do your best work around other people, or after long stretches alone?
+   I do the close alone and use people for the questions.
+12. [C] How do you feel about being responsible for records, schedules, and procedures staying accurate?
+   Records and procedures staying accurate is the job I want.
+13. [conscientiousness] When a plan falls apart, do you rebuild the checklist or change the plan?
+   When a plan falls apart I rebuild the checklist.
+14. [income] What is the lowest yearly pay you can accept for the next role, and what would make that number move?
+   The lowest yearly pay I can accept is $70,000. It moves up if the close includes every weekend.
+15. [openness] Are you pulled toward new, ambiguous problems, or toward a craft you already know how to do well?
+   I want a craft I know, with a new account inside it now and then.
+16. [nonnegotiable] What will you refuse even for the right title? Travel, nights, a hovering manager, a particular industry, a new degree, or something else?
+   I will refuse a firm that wants me to hide an adjusting entry, nights, and a sales quota.
+17. [agreeableness] When a teammate is wrong, do you push the point or keep the peace?
+   I push the point on the number and keep the rest of the peace.
+18. [experience] How many years have you been doing paid work, and what headline would you put on yourself today?
+   I have eight years of paid accounting. My headline is an accountant who makes the close predictable.
+19. [stability] How do you handle a week of criticism, shifting priorities, or public pressure?
+   I document the criticism, correct the entry, and do not debate it in a hallway.
+20. [R] Would you rather spend a day operating tools or equipment on a site, or stay away from that work?
+   I would stay away from a day on a site.
+21. [I] Do you want time to study how something works before you act, or do you want to skip the research and move?
+   I study the support before I post the entry.
+22. [A] If nobody asked you to, would you still write, design, or make things?
+   I would not write, design, or make things if nobody asked.
+23. [S] When people are in a conflict or a hard change, do you want to be in that conversation?
+   I do not want the conflict conversation unless it is about the books.
+24. [E] Do you want to negotiate deals or own the outcome of a venture, or do you want that pressure on someone else?
+   I want deal pressure on someone else.
+25. [C] When the details have to be right, do you want to be the person who checks the work and keeps the process in order?
+   Yes. I want to be the person who checks the work and keeps the process in order.
+
+========================================================================
+Marco Diaz (marco-diaz)
+Line cook moving toward sous chef, with six years of paid kitchen work.
+Age: 29
+Industry: Hospitality
+Paid work history: yes
+Years of paid work: 6
+Headline: Cook who keeps a Saturday service fed
+Location: Portland, Oregon
+Work mode: onsite
+Income floor: $52,000
+Non-negotiables: No chain that bans changing the special, no unpaid travel, no owner hovering on the line.
+Holland code: ARC
+Holland scores (1–5 average): R 4.00  I 2.50  A 5.00  S 2.50  E 2.50  C 3.50
+Top families: A: Design, writing, media, architecture, and other original creative work. R: Skilled trades, technicians, transportation, construction, and hands-on operations. C: Accounting, finance operations, administration, compliance, and process control.
+Ratings: 4, 3, 5, 3, 3, 4, 4, 2, 5, 2, 2, 3
+Answers:
+1. [strengths] What do people already rely on you for, even when it is not your job title? Tell me about one result you produced that did not depend on the title.
+   The line relies on me when a ticket stack hits. I rewrote the prep list so Saturday no longer runs out of sauce.
+2. [R] When a machine, vehicle, or piece of equipment breaks, do you want to be the person who fixes it, or do you want that work to go to someone else?
+   I will fix the oven and the knife station. Send the car to a mechanic.
+3. [energy] Describe a task that makes you lose track of time. What are you actually doing during it?
+   I lose track of time building a plate and tasting it until the salt is right.
+4. [I] How do you feel about being the person who digs into why a system, a dataset, or an experiment went wrong?
+   I want to know why a recipe failed. A dataset is not my problem.
+5. [values] For the work you want next, which one matters most: mastery, helping people, creative freedom, status, security, or money? Say why the others lose.
+   Mastery of the food matters most. Creative freedom is part of that. Status loses.
+6. [A] Do you want your days spent designing, writing, or making something original, or would that kind of work drain you?
+   I want the day spent making something original.
+7. [drain] Name a kind of task that drains you even when you are good at it.
+   Inventory spreadsheets drain me even though I can do them.
+8. [S] Do you want to spend the day teaching, coaching, or taking care of other people?
+   I coach the line. I do not want a caregiving day.
+9. [environment] What do the room, the schedule, and the people around you need to be like for you to do good work? Include remote, hybrid, onsite, or flexible, and the city or region you can work from.
+   Onsite in a Portland kitchen, nights I chose, a loud line, and a quiet office for the order. Not remote.
+10. [E] Do you want to lead, sell, or persuade people toward a decision, or does that kind of influence wear you out?
+   I will push the team toward a menu decision. Selling to guests all day wears me out.
+11. [extraversion] Do you do your best work around other people, or after long stretches alone?
+   I do my best work around the brigade.
+12. [C] How do you feel about being responsible for records, schedules, and procedures staying accurate?
+   The prep list and the temperatures have to be accurate. I do not want to live in the binder.
+13. [conscientiousness] When a plan falls apart, do you rebuild the checklist or change the plan?
+   I change the plan when the delivery is wrong, then I write the new list.
+14. [income] What is the lowest yearly pay you can accept for the next role, and what would make that number move?
+   The lowest yearly pay I can accept is $52,000. It moves up for a kitchen with no health coverage.
+15. [openness] Are you pulled toward new, ambiguous problems, or toward a craft you already know how to do well?
+   I want a craft I know, with a new dish inside it.
+16. [nonnegotiable] What will you refuse even for the right title? Travel, nights, a hovering manager, a particular industry, a new degree, or something else?
+   I will refuse a chain that bans changing the special, unpaid travel, and a hovering owner on the line.
+17. [agreeableness] When a teammate is wrong, do you push the point or keep the peace?
+   I push the point during service and talk it through after.
+18. [experience] How many years have you been doing paid work, and what headline would you put on yourself today?
+   I have six years of paid kitchen work. My headline is a cook who keeps a Saturday service fed.
+19. [stability] How do you handle a week of criticism, shifting priorities, or public pressure?
+   I take the note after the rush, not during the ticket.
+20. [R] Would you rather spend a day operating tools or equipment on a site, or stay away from that work?
+   I want the day on kitchen tools, not a construction site.
+21. [I] Do you want time to study how something works before you act, or do you want to skip the research and move?
+   I taste and move. Long research is for the one new dish, not every plate.
+22. [A] If nobody asked you to, would you still write, design, or make things?
+   Yes. I would still cook and plate if nobody asked.
+23. [S] When people are in a conflict or a hard change, do you want to be in that conversation?
+   I will handle a line conflict. I do not want to be a counselor.
+24. [E] Do you want to negotiate deals or own the outcome of a venture, or do you want that pressure on someone else?
+   I do not want to own the restaurant's debt.
+25. [C] When the details have to be right, do you want to be the person who checks the work and keeps the process in order?
+   Yes for the temperatures and the labels. I do not want to be only the auditor.
+
+========================================================================
+Grace Nguyen (grace-nguyen)
+High school science teacher with seventeen years of paid classroom work.
+Age: 44
+Industry: Education
+Paid work history: yes
+Years of paid work: 17
+Headline: High school science teacher who makes labs finishable
+Location: Port Angeles, Washington
+Work mode: onsite
+Income floor: $68,000
+Non-negotiables: No scripted curriculum she cannot adapt, no night sports duty every week, no hidden class size.
+Holland code: SIC
+Holland scores (1–5 average): R 2.50  I 4.00  A 3.50  S 5.00  E 1.50  C 4.00
+Top families: S: Teaching, counseling, health support, human resources, and community services. I: Research, software, data, engineering analysis, and laboratory science. C: Accounting, finance operations, administration, compliance, and process control.
+Ratings: 3, 4, 4, 5, 2, 4, 2, 4, 3, 5, 1, 4
+Answers:
+1. [strengths] What do people already rely on you for, even when it is not your job title? Tell me about one result you produced that did not depend on the title.
+   Students and parents rely on me to make a hard idea plain. A class that had been failing the lab finished the year with every student turning in a complete notebook.
+2. [R] When a machine, vehicle, or piece of equipment breaks, do you want to be the person who fixes it, or do you want that work to go to someone else?
+   I will set up a lab station. Send the vehicle to someone else.
+3. [energy] Describe a task that makes you lose track of time. What are you actually doing during it?
+   I lose track of time building a lab so a student discovers the result instead of copying it.
+4. [I] How do you feel about being the person who digs into why a system, a dataset, or an experiment went wrong?
+   I want to know why an experiment failed, with the student next to me.
+5. [values] For the work you want next, which one matters most: mastery, helping people, creative freedom, status, security, or money? Say why the others lose.
+   Helping people matters most. Mastery of the subject serves that. Status and money lose.
+6. [A] Do you want your days spent designing, writing, or making something original, or would that kind of work drain you?
+   I design lessons. A day of commercial art would drain me.
+7. [drain] Name a kind of task that drains you even when you are good at it.
+   Grading the same worksheet for the fourth time, when I already know who understands it, drains me.
+8. [S] Do you want to spend the day teaching, coaching, or taking care of other people?
+   Yes. Teaching is the day I want.
+9. [environment] What do the room, the schedule, and the people around you need to be like for you to do good work? Include remote, hybrid, onsite, or flexible, and the city or region you can work from.
+   Onsite at a high school in Port Angeles, a classroom with a door, a bell schedule, and colleagues who share materials.
+10. [E] Do you want to lead, sell, or persuade people toward a decision, or does that kind of influence wear you out?
+   I will persuade a student to try again. Selling a product wears me out.
+11. [extraversion] Do you do your best work around other people, or after long stretches alone?
+   I do my best work around students, then I need an hour alone to plan.
+12. [C] How do you feel about being responsible for records, schedules, and procedures staying accurate?
+   The gradebook and the lab safety log have to be right.
+13. [conscientiousness] When a plan falls apart, do you rebuild the checklist or change the plan?
+   I change the plan for the class in front of me, then I update the checklist.
+14. [income] What is the lowest yearly pay you can accept for the next role, and what would make that number move?
+   The lowest yearly pay I can accept is $68,000, the local scale. It moves up only for a longer commute or a lost prep period.
+15. [openness] Are you pulled toward new, ambiguous problems, or toward a craft you already know how to do well?
+   I want a craft I know, with a new lab question inside it.
+16. [nonnegotiable] What will you refuse even for the right title? Travel, nights, a hovering manager, a particular industry, a new degree, or something else?
+   I will refuse a scripted curriculum I cannot adapt, night sports duty every week, and a district that hides class size.
+17. [agreeableness] When a teammate is wrong, do you push the point or keep the peace?
+   I push the point on the science and keep the relationship.
+18. [experience] How many years have you been doing paid work, and what headline would you put on yourself today?
+   I have seventeen years of paid teaching. My headline is a high school science teacher who makes labs finishable.
+19. [stability] How do you handle a week of criticism, shifting priorities, or public pressure?
+   I read the complaint after school, change one part of the lesson, and do not answer in anger.
+20. [R] Would you rather spend a day operating tools or equipment on a site, or stay away from that work?
+   A lab is enough equipment. I do not want a construction day.
+21. [I] Do you want time to study how something works before you act, or do you want to skip the research and move?
+   I study the demonstration before class, then the students move.
+22. [A] If nobody asked you to, would you still write, design, or make things?
+   Yes. I would still build small demos if nobody asked.
+23. [S] When people are in a conflict or a hard change, do you want to be in that conversation?
+   Yes. A hard change in a student's life belongs in the conversation.
+24. [E] Do you want to negotiate deals or own the outcome of a venture, or do you want that pressure on someone else?
+   I want venture pressure away from me.
+25. [C] When the details have to be right, do you want to be the person who checks the work and keeps the process in order?
+   Yes, for safety and the grade record.
+
+========================================================================
+Ruth Callahan (ruth-callahan)
+Sales lead with twenty-two years of paid equipment sales to farms.
+Age: 51
+Industry: Agricultural equipment sales
+Paid work history: yes
+Years of paid work: 22
+Headline: Sales lead who fits a machine to a farm
+Location: Yakima, Washington
+Work mode: hybrid
+Income floor: $90,000
+Non-negotiables: No warehouse nights, no product she would not put on her own place, no manager rewriting quotes after she leaves.
+Holland code: ERC
+Holland scores (1–5 average): R 3.50  I 2.00  A 1.00  S 2.50  E 5.00  C 3.50
+Top families: E: Sales, management, entrepreneurship, marketing, and client development. R: Skilled trades, technicians, transportation, construction, and hands-on operations. C: Accounting, finance operations, administration, compliance, and process control.
+Ratings: 4, 2, 1, 3, 5, 4, 3, 2, 1, 2, 5, 3
+Answers:
+1. [strengths] What do people already rely on you for, even when it is not your job title? Tell me about one result you produced that did not depend on the title.
+   Growers call me when a machine choice is unclear. I matched a dairy to a baler that fit their acreage, and they reordered the next season.
+2. [R] When a machine, vehicle, or piece of equipment breaks, do you want to be the person who fixes it, or do you want that work to go to someone else?
+   I want to understand the equipment well enough to explain the failure. I do not want to be the mechanic all day.
+3. [energy] Describe a task that makes you lose track of time. What are you actually doing during it?
+   I lose track of time walking a yard with a customer until the right machine is obvious.
+4. [I] How do you feel about being the person who digs into why a system, a dataset, or an experiment went wrong?
+   I want the practical reason it failed. A lab study is too slow.
+5. [values] For the work you want next, which one matters most: mastery, helping people, creative freedom, status, security, or money? Say why the others lose.
+   Helping the customer decide matters most. Money follows that decision. Creative freedom loses.
+6. [A] Do you want your days spent designing, writing, or making something original, or would that kind of work drain you?
+   A day of original design would drain me.
+7. [drain] Name a kind of task that drains you even when you are good at it.
+   Writing long reports after the deal is done drains me.
+8. [S] Do you want to spend the day teaching, coaching, or taking care of other people?
+   I coach new reps. Caregiving is not the day.
+9. [environment] What do the room, the schedule, and the people around you need to be like for you to do good work? Include remote, hybrid, onsite, or flexible, and the city or region you can work from.
+   Hybrid out of Yakima, Washington: on the road two days, an office with a door the other days, and customers who pick up the phone.
+10. [E] Do you want to lead, sell, or persuade people toward a decision, or does that kind of influence wear you out?
+   Yes. I want to lead the conversation and persuade toward a decision.
+11. [extraversion] Do you do your best work around other people, or after long stretches alone?
+   I do my best work around other people.
+12. [C] How do you feel about being responsible for records, schedules, and procedures staying accurate?
+   The quote and the delivery date have to be accurate. I do not want to own the whole ledger.
+13. [conscientiousness] When a plan falls apart, do you rebuild the checklist or change the plan?
+   I change the plan with the customer, then I fix the paperwork.
+14. [income] What is the lowest yearly pay you can accept for the next role, and what would make that number move?
+   The lowest yearly pay I can accept is $90,000 with commission. The floor moves down only for a territory I can drive in a day.
+15. [openness] Are you pulled toward new, ambiguous problems, or toward a craft you already know how to do well?
+   I want a craft I know, with new farms inside it.
+16. [nonnegotiable] What will you refuse even for the right title? Travel, nights, a hovering manager, a particular industry, a new degree, or something else?
+   I will refuse nights in a warehouse, a product I would not put on my own place, and a manager who rewrites quotes after I leave.
+17. [agreeableness] When a teammate is wrong, do you push the point or keep the peace?
+   I push the point on the numbers and leave the ego alone.
+18. [experience] How many years have you been doing paid work, and what headline would you put on yourself today?
+   I have twenty-two years of paid equipment sales. My headline is a sales lead who fits a machine to a farm.
+19. [stability] How do you handle a week of criticism, shifting priorities, or public pressure?
+   I let the loud day end, then I call the customer back with one clear option.
+20. [R] Would you rather spend a day operating tools or equipment on a site, or stay away from that work?
+   I want time around the equipment, not a day turning wrenches.
+21. [I] Do you want time to study how something works before you act, or do you want to skip the research and move?
+   I learn enough to be credible, then I move.
+22. [A] If nobody asked you to, would you still write, design, or make things?
+   I would not write, design, or make things if nobody asked.
+23. [S] When people are in a conflict or a hard change, do you want to be in that conversation?
+   I will take a hard negotiation. I do not want to mediate a family fight.
+24. [E] Do you want to negotiate deals or own the outcome of a venture, or do you want that pressure on someone else?
+   Yes. I want to negotiate the deal and own its outcome.
+25. [C] When the details have to be right, do you want to be the person who checks the work and keeps the process in order?
+   I want the order checked. I do not want to be the only process owner.
